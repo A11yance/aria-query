@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const linkRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const linkRole = {
   abstract: false,
   accessibleNameRequired: true,
   baseConcepts: [],

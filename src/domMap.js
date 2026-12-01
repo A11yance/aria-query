@@ -1,17 +1,6 @@
-/**
- * @flow
- */
-
-import iterationDecorator from "./util/iterationDecorator";
-
-type DOMDefinition = {
-  reserved: boolean,
-};
-
-type DOMDefinitionTuple = [TAriaQueryHTMLElement, DOMDefinition];
-type DOMDefinitions = Array<DOMDefinitionTuple>;
-
-const dom: DOMDefinitions = [
+import { create_map } from './util/create_map.js';
+/** @type {import('./types.js').DOMDefinitions} */
+const dom = [
   ['a', {
     reserved: false,
   }],
@@ -401,40 +390,4 @@ const dom: DOMDefinitions = [
   }],
 ];
 
-const domMap: TAriaQueryMap<
-  DOMDefinitions,
-  TAriaQueryHTMLElement,
-  DOMDefinition,
-> = {
-  entries: function (): DOMDefinitions {
-    return dom;
-  },
-  forEach: function (
-    fn: (DOMDefinition, TAriaQueryHTMLElement, DOMDefinitions) => void,
-    thisArg: any = null,
-  ): void {
-    for (let [key, values] of dom) {
-      fn.call(thisArg, values, key, dom);
-    }
-  },
-  get: function (key: TAriaQueryHTMLElement): ?DOMDefinition {
-    const item = dom.filter(tuple => (tuple[0] === key) ? true : false)[0];
-    return item && item[1];
-  },
-  has: function (key: TAriaQueryHTMLElement): boolean {
-    return !!domMap.get(key);
-  },
-  keys: function (): Array<TAriaQueryHTMLElement> {
-    return dom.map(([key]) => key);
-  },
-  values: function (): Array<DOMDefinition> {
-    return dom.map(([, values]) => values);
-  }
-};
-
-export default (
-  iterationDecorator(
-    domMap,
-    domMap.entries(),
-  ): TAriaQueryMap<DOMDefinitions, TAriaQueryHTMLElement, DOMDefinition>
-);
+export default create_map(dom);

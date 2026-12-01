@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const columnheaderRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const columnheaderRole = {
   abstract: false,
   accessibleNameRequired: true,
   baseConcepts: [],

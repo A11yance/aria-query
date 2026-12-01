@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const toolbarRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const toolbarRole = {
   abstract: false,
   accessibleNameRequired: false,
   baseConcepts: [],

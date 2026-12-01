@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const docColophonRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const docColophonRole = {
   abstract: false,
   accessibleNameRequired: false,
   baseConcepts: [],

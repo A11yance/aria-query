@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const docAppendixRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const docAppendixRole = {
   abstract: false,
   accessibleNameRequired: false,
   baseConcepts: [],

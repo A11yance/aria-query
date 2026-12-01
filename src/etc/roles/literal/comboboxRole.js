@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const comboboxRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const comboboxRole = {
   abstract: false,
   accessibleNameRequired: true,
   baseConcepts: [],

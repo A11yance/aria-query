@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const genericRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const genericRole = {
   abstract: false,
   accessibleNameRequired: false,
   baseConcepts: [],

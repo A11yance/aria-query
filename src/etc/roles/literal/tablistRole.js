@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const tablistRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const tablistRole = {
   abstract: false,
   accessibleNameRequired: false,
   baseConcepts: [],

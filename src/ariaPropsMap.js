@@ -1,13 +1,6 @@
-/**
- * @flow
- */
-
-import iterationDecorator from "./util/iterationDecorator";
-
-type ARIAPropertyDefinitionTuple = [ARIAProperty, ARIAPropertyDefinition];
-type ARIAPropertyDefinitions = Array<ARIAPropertyDefinitionTuple>;
-
-const properties: ARIAPropertyDefinitions = [
+import { create_map } from './util/create_map.js';
+/** @type {import('./types.js').ARIAPropertyDefinitions} */
+const properties = [
   ['aria-activedescendant', {
     'type': 'id'
   }],
@@ -227,40 +220,4 @@ const properties: ARIAPropertyDefinitions = [
   }],
 ];
 
-const ariaPropsMap: TAriaQueryMap<
-  ARIAPropertyDefinitions,
-  ARIAProperty,
-  ARIAPropertyDefinition,
-> = {
-  entries: function (): ARIAPropertyDefinitions {
-    return properties;
-  },
-  forEach: function (
-    fn: (ARIAPropertyDefinition, ARIAProperty, ARIAPropertyDefinitions) => void,
-    thisArg: any = null,
-  ): void {
-    for (let [key, values] of properties) {
-      fn.call(thisArg, values, key, properties);
-    }
-  },
-  get: function (key: ARIAProperty): ?ARIAPropertyDefinition {
-    const item = properties.filter(tuple => (tuple[0] === key) ? true : false)[0];
-    return item && item[1];
-  },
-  has: function (key: ARIAProperty): boolean {
-    return !!ariaPropsMap.get(key);
-  },
-  keys: function (): Array<ARIAProperty> {
-    return properties.map(([key]) => key);
-  },
-  values: function (): Array<ARIAPropertyDefinition> {
-    return properties.map(([, values]) => values);
-  }
-};
-
-export default (
-  iterationDecorator(
-    ariaPropsMap,
-    ariaPropsMap.entries(),
-  ): TAriaQueryMap<ARIAPropertyDefinitions, ARIAProperty, ARIAPropertyDefinition>
-);
+export default create_map(properties);

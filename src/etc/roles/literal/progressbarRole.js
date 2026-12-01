@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const progressbarRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const progressbarRole = {
   abstract: false,
   accessibleNameRequired: true,
   baseConcepts: [],

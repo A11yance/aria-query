@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const marqueeRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const marqueeRole = {
   abstract: false,
   accessibleNameRequired: true,
   baseConcepts: [],

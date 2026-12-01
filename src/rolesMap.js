@@ -1,77 +1,36 @@
-/**
- * @flow
- */
+import ariaAbstractRoles from './etc/roles/ariaAbstractRoles.js';
+import ariaLiteralRoles from './etc/roles/ariaLiteralRoles.js';
+import ariaDpubRoles from './etc/roles/ariaDpubRoles.js';
+import ariaGraphicsRoles from './etc/roles/ariaGraphicsRoles.js';
+import { create_map } from './util/create_map.js';
 
-import ariaAbstractRoles from './etc/roles/ariaAbstractRoles';
-import ariaLiteralRoles from './etc/roles/ariaLiteralRoles';
-import ariaDpubRoles from './etc/roles/ariaDpubRoles';
-import ariaGraphicsRoles from './etc/roles/ariaGraphicsRoles';
-import iterationDecorator from "./util/iterationDecorator";
+/** @type {import('./types.js').RoleDefinitions} */
+const roles = [
+  ...ariaAbstractRoles,
+  ...ariaLiteralRoles,
+  ...ariaDpubRoles,
+  ...ariaGraphicsRoles,
+];
 
-const roles: RoleDefinitions = [].concat(
-  ariaAbstractRoles,
-  ariaLiteralRoles,
-  ariaDpubRoles,
-  ariaGraphicsRoles,
-);
-
-roles.forEach(([, roleDefinition]: RoleDefinitionTuple) => {
+for (const [, definition] of roles) {
   // Conglomerate the properties
-  for (let superClassIter of roleDefinition.superClass) {
-    for (let superClassName of superClassIter) {
-      const superClassRoleTuple = roles.filter(([
-        name,
-      ]: RoleDefinitionTuple) => name === superClassName)[0];
-      if (superClassRoleTuple) {
-        const superClassDefinition = superClassRoleTuple[1];
-        for (let prop: string of Object.keys(superClassDefinition.props)) {
-          if (
-            // $FlowIssue Accessing the hasOwnProperty on the Object prototype is fine.
-            !Object.prototype.hasOwnProperty.call(roleDefinition.props, prop)
-          ) {
-            // $FlowIgnore assigning without an index signature is fine
-            roleDefinition.props[prop] = superClassDefinition.props[prop];
-          }
+  for (const stack of definition.superClass) {
+    for (const name of stack) {
+      const super_class = roles.find(([key]) => key === name)?.[1];
+      if (!super_class) continue;
+
+      /** @type {Record<string, unknown>} */
+      const props = definition.props;
+      /** @type {Record<string, unknown>} */
+      const inherited = super_class.props;
+
+      for (const prop of Object.keys(inherited)) {
+        if (!Object.prototype.hasOwnProperty.call(props, prop)) {
+          props[prop] = inherited[prop];
         }
       }
     }
   }
-});
+}
 
-const rolesMap: TAriaQueryMap<
-  RoleDefinitions,
-  ARIARoleDefinitionKey,
-  ARIARoleDefinition,
-> = {
-  entries: function (): RoleDefinitions {
-    return roles;
-  },
-  forEach: function (
-    fn: (ARIARoleDefinition, ARIARoleDefinitionKey, RoleDefinitions) => void,
-    thisArg: any = null,
-  ): void {
-    for (let [key, values] of roles) {
-      fn.call(thisArg, values, key, roles);
-    }
-  },
-  get: function (key: ARIARoleDefinitionKey): ?ARIARoleDefinition {
-    const item = roles.filter(tuple => (tuple[0] === key) ? true : false)[0];
-    return item && item[1];
-  },
-  has: function (key: ARIARoleDefinitionKey): boolean {
-    return !!rolesMap.get(key);
-  },
-  keys: function (): Array<ARIARoleDefinitionKey> {
-    return roles.map(([key]) => key);
-  },
-  values: function (): Array<ARIARoleDefinition> {
-    return roles.map(([, values]) => values);
-  }
-};
-
-export default (
-  iterationDecorator(
-    rolesMap,
-    rolesMap.entries(),
-  ): TAriaQueryMap<RoleDefinitions, ARIARoleDefinitionKey, ARIARoleDefinition>
-);
+export default create_map(roles);

@@ -1,5 +1,7 @@
 # ARIA Query
 
+> **Fork notice:** this is a modified fork of [A11yance/aria-query](https://github.com/A11yance/aria-query). The source was converted from Flow to plain JavaScript with JSDoc types, and the package now ships as ESM only, with no build step and `"sideEffects": false`. The data and the public API are unchanged. The test suite and the scripts under `scripts/` have not been ported yet.
+
 ![CI](https://github.com/A11yance/aria-query/workflows/CI/badge.svg)
 
 Programmatic access to the [WAI-ARIA 1.2 Roles Model](https://www.w3.org/TR/wai-aria-1.2/#roles).

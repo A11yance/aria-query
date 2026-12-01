@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const gridRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const gridRole = {
   abstract: false,
   accessibleNameRequired: true,
   baseConcepts: [],

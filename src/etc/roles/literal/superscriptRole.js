@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const superscriptRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const superscriptRole = {
   abstract: false,
   accessibleNameRequired: false,
   baseConcepts: [],

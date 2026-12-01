@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const separatorRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const separatorRole = {
   abstract: false,
   accessibleNameRequired: false,
   baseConcepts: [],

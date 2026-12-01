@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const searchboxRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const searchboxRole = {
   abstract: false,
   accessibleNameRequired: true,
   baseConcepts: [],
