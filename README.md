@@ -1,11 +1,11 @@
 # ARIA Query
 
-![CI](https://github.com/A11yance/aria-query/workflows/CI/badge.svg)
+![CI](https://github.com/sveltejs/aria-query/actions/workflows/test.yml/badge.svg)
 
 Programmatic access to the [WAI-ARIA 1.2 Roles Model](https://www.w3.org/TR/wai-aria-1.2/#roles).
 This package tracks the W3C Recommendation (last update: 6 June 2023).
 
-CDN URL: <https://unpkg.com/aria-query>
+CDN URL: <https://unpkg.com/@sveltejs/aria-query>
 
 ## Building the `src/etc` files
 
@@ -39,7 +39,7 @@ These methods are available on each export from the module. The typing here in t
 ### Roles
 
 ```javascript
-import { roles } from 'aria-query';
+import { roles } from '@sveltejs/aria-query';
 ```
 
 A map of role names to the role definition. For example:
@@ -90,7 +90,7 @@ let alertRole = roles.get('alert');
 ### Elements to Roles
 
 ```javascript
-import { elementRoles } from 'aria-query';
+import { elementRoles } from '@sveltejs/aria-query';
 ```
 
 HTML Elements with inherent roles are mapped to those roles. In the case of an element like `<input>`, the element often requires a `type` attribute to map to an ARIA role.
@@ -147,7 +147,7 @@ The roles are provided in a [Set](https://developer.mozilla.org/en-US/docs/Web/J
 ### Role to element
 
 ```javascript
-import { roleElements } from 'aria-query';
+import { roleElements } from '@sveltejs/aria-query';
 ```
 
 ARIA roles are mapped to the HTML Elements with the same inherent role. Some roles, such as `columnheader` are only mapped to an HTML element that expresses specific attributes. In the case of `<input>`, the element often requires a `type` attribute to map to an ARIA role.

@@ -1,0 +1,4 @@
+minimumReleaseAge: 2880
+blockExoticSubdeps: true
+allowBuilds:
+  core-js: false # postinstall script only prints a funding message
