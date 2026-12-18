@@ -154,7 +154,11 @@ function role_definition(name) {
 		baseConcepts: []
 	};
 
-	return Object.fromEntries(Object.keys(definition).sort().map((key) => [key, definition[key]]));
+	return Object.fromEntries(
+		Object.keys(definition)
+			.sort()
+			.map((key) => [key, definition[key]])
+	);
 }
 
 /**

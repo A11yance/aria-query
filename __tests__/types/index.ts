@@ -5,4 +5,10 @@ import roles from '../../src/rolesMap.js';
 import elementRoles from '../../src/elementRoleMap.js';
 import roleElements from '../../src/roleElementMap.js';
 
-export const source_matches_declared_types: typeof declared = { aria, dom, roles, elementRoles, roleElements };
+export const source_matches_declared_types: typeof declared = {
+	aria,
+	dom,
+	roles,
+	elementRoles,
+	roleElements
+};

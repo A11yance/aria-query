@@ -8,10 +8,10 @@ import elementRoles from '../../src/elementRoleMap.js';
 import roleElements from '../../src/roleElementMap.js';
 
 test('index', (t) => {
-  const expected = { aria, dom, roles, elementRoles, roleElements };
-  t.deepEqual(Object.keys(index).sort(), Object.keys(expected).sort(), 'exports each map');
-  for (const [name, map] of Object.entries(expected)) {
-    t.equal(index[name], map, `exports ${name}`);
-  }
-  t.end();
+	const expected = { aria, dom, roles, elementRoles, roleElements };
+	t.deepEqual(Object.keys(index).sort(), Object.keys(expected).sort(), 'exports each map');
+	for (const [name, map] of Object.entries(expected)) {
+		t.equal(index[name], map, `exports ${name}`);
+	}
+	t.end();
 });

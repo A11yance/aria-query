@@ -14,8 +14,9 @@
   ],
   "sideEffects": false,
   "scripts": {
-    "lint": "eslint --ext=js,mjs .",
-    "types": "tsc",
+    "lint": "oxfmt --check . && eslint",
+    "format": "oxfmt .",
+    "types": "node node_modules/@typescript/native/bin/tsc",
     "pretest": "pnpm lint && pnpm types",
     "tests-only": "tape --strict '__tests__/**/*.js'",
     "test": "pnpm tests-only",
@@ -40,12 +41,22 @@
   "devDependencies": {
     "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "^3.0.0",
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@sveltejs/eslint-config": "^10.0.4",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "commander": "^9.4.1",
     "deep-equal-json": "^1.0.0",
-    "eslint": "^8.57.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-n": "^17.24.0",
+    "eslint-plugin-svelte": "^3.24.1",
     "object-inspect": "^1.13.2",
+    "oxfmt": "^0.83.0",
+    "svelte": "^5.61.1",
     "tape": "^5.9.0",
-    "typescript": "^7.1.2"
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
   },
   "engines": {
     "node": ">=18"
