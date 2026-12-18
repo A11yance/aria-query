@@ -8,5 +8,5 @@
     "target": "es2022",
     "types": []
   },
-  "include": ["src"]
+  "include": ["src", "__tests__/types"]
 }
