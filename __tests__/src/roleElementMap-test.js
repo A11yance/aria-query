@@ -2,7 +2,6 @@
 import test from 'tape';
 import inspect from 'object-inspect';
 import deepEqual from 'deep-equal-json';
-import some from 'array.prototype.some';
 
 import roleElementMap from '../../src/roleElementMap.js';
 
@@ -89,7 +88,7 @@ test('roleElementMap API', (t) => {
       {"attributes": [{"name": "type", "value": "submit"}], "name": "input"},
       {"name": "button"}
     ].forEach((element) => {
-      st.ok(some(map, (e) => deepEqual(e, element)), `has element: ${inspect(element)}`);
+      st.ok(map.some((e) => deepEqual(e, element)), `has element: ${inspect(element)}`);
     });
 
     st.equal(roleElementMap.get('fake role'), undefined, 'returns undefined for a fake role');

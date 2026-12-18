@@ -40,7 +40,6 @@
   "devDependencies": {
     "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "^3.0.0",
-    "array.prototype.some": "^1.1.6",
     "commander": "^9.4.1",
     "deep-equal-json": "^1.0.0",
     "eslint": "^8.57.1",
