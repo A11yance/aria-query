@@ -190,6 +190,9 @@ importers:
       '@sveltejs/eslint-config':
         specifier: ^10.0.4
         version: 10.0.4(@eslint/js@10.0.1(eslint@10.17.0))(@stylistic/eslint-plugin@5.10.0(eslint@10.17.0))(eslint-config-prettier@10.2.0(eslint@10.17.0))(eslint-plugin-n@17.24.0(eslint@10.17.0)(typescript@6.0.3))(eslint-plugin-svelte@3.24.1(eslint@10.17.0)(svelte@5.61.1(@typescript-eslint/types@8.76.0)))(eslint@10.17.0)(typescript-eslint@8.76.0(eslint@10.17.0)(typescript@6.0.3)(typescript@7.1.2))(typescript@6.0.3)
+      '@types/node':
+        specifier: ^18.19.130
+        version: 18.19.130
       '@typescript/native':
         specifier: npm:typescript@^7.1.2
         version: typescript@7.1.2
@@ -577,6 +580,9 @@ packages:
 
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
+
+  '@types/node@18.19.130':
+    resolution: {integrity: sha512-GRaXQx6jGfL8sKfaIDD6OupbIHBr9jv7Jnaml9tB7l4v068PAOXqfcujMMo5PhbIs6ggR1XODELqahT2R8v0fg==}
 
   '@typescript-eslint/eslint-plugin@8.76.0':
     resolution: {integrity: sha512-zZlTnZBaPtAuFcbFsFjUU5DcAj47rn4YH6I1gmIt9KqWYwsSjVDM6Sw/HlahpynfX/a2tTu3ybRCqUeuLMWS2g==}
@@ -1743,6 +1749,9 @@ packages:
     resolution: {integrity: sha512-nWJ91DjeOkej/TA8pXQ3myruKpKEYgqvpw9lz4OPHj/NWFNluYrjbz9j01CJ8yKQd2g4jFoOkINCTW2I5LEEyw==}
     engines: {node: '>= 0.4'}
 
+  undici-types@5.26.5:
+    resolution: {integrity: sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA==}
+
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
 
@@ -2131,6 +2140,10 @@ snapshots:
   '@types/estree@1.0.11': {}
 
   '@types/json-schema@7.0.15': {}
+
+  '@types/node@18.19.130':
+    dependencies:
+      undici-types: 5.26.5
 
   '@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0)(typescript@6.0.3)(typescript@7.1.2))(eslint@10.17.0)(typescript@6.0.3)(typescript@7.1.2)':
     dependencies:
@@ -3531,6 +3544,8 @@ snapshots:
       has-bigints: 1.1.0
       has-symbols: 1.1.0
       which-boxed-primitive: 1.1.1
+
+  undici-types@5.26.5: {}
 
   uri-js@4.4.1:
     dependencies:
