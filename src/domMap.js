@@ -1,3 +1,4 @@
+// Modified from https://github.com/A11yance/aria-query
 import { create_map } from './util/create_map.js';
 /** @type {import('./types.js').DOMDefinitions} */
 const dom = [

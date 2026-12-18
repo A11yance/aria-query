@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+// Modified from https://github.com/A11yance/aria-query
+
 // Generates src/etc/roles from scripts/roles.json. Each role's superClass is
 // expanded into every chain up to the root, and props it inherits without a
 // default value are dropped so that rolesMap can merge in the inherited ones.
@@ -8,6 +10,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const out_dir = 'src/etc/roles';
+
+// Apache-2.0 section 4(b) requires changed files to say so
+const notice = '// Modified from https://github.com/A11yance/aria-query';
 
 /** @type {Record<string, any>} */
 const roles = JSON.parse(fs.readFileSync('scripts/roles.json', 'utf8'));
@@ -27,6 +32,7 @@ for (const [folder, entries] of Object.entries(folders)) {
 		files.set(
 			path.join(folder, `${variable}.js`),
 			[
+				notice,
 				"/** @type {import('../../../types.js').ARIARoleDefinition} */",
 				`const ${variable} = ${serialize(role_definition(name), 0)};`,
 				'',
@@ -40,6 +46,7 @@ for (const [folder, entries] of Object.entries(folders)) {
 	files.set(
 		`${list}.js`,
 		[
+			notice,
 			...entries.map(([, variable]) => `import ${variable} from './${folder}/${variable}.js';`),
 			'',
 			"/** @type {import('../../types.js').RoleDefinitions} */",

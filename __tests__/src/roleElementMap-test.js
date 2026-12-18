@@ -1,3 +1,4 @@
+// Modified from https://github.com/A11yance/aria-query
 import test from 'tape';
 import inspect from 'object-inspect';
 import deepEqual from 'deep-equal-json';

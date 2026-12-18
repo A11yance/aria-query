@@ -1,3 +1,4 @@
+// Modified from https://github.com/A11yance/aria-query
 import ariaAbstractRoles from './etc/roles/ariaAbstractRoles.js';
 import ariaLiteralRoles from './etc/roles/ariaLiteralRoles.js';
 import ariaDpubRoles from './etc/roles/ariaDpubRoles.js';

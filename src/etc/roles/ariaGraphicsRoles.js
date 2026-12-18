@@ -1,3 +1,4 @@
+// Modified from https://github.com/A11yance/aria-query
 import graphicsDocumentRole from './graphics/graphicsDocumentRole.js';
 import graphicsObjectRole from './graphics/graphicsObjectRole.js';
 import graphicsSymbolRole from './graphics/graphicsSymbolRole.js';

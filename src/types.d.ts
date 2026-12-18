@@ -1,3 +1,4 @@
+// Modified from https://github.com/A11yance/aria-query
 export type ARIAAbstractRole =
   'command'
   | 'composite'

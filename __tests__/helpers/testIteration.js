@@ -1,3 +1,4 @@
+// Modified from https://github.com/A11yance/aria-query
 import inspect from 'object-inspect';
 
 export default function testIteration(t, map, entriesList, expectedLength, predicate) {

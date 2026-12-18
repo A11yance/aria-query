@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+// Modified from https://github.com/A11yance/aria-query
+
 import { program } from 'commander';
 
 program

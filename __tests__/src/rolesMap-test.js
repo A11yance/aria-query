@@ -1,3 +1,4 @@
+// Modified from https://github.com/A11yance/aria-query
 import test from 'tape';
 
 import rolesMap from '../../src/rolesMap.js';

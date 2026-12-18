@@ -1,3 +1,4 @@
+// Modified from https://github.com/A11yance/aria-query
 /** @type {import('../../../types.js').ARIARoleDefinition} */
 const separatorRole = {
   abstract: false,

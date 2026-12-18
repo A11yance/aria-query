@@ -1,3 +1,4 @@
+// Modified from https://github.com/A11yance/aria-query
 import docAbstractRole from './dpub/docAbstractRole.js';
 import docAcknowledgmentsRole from './dpub/docAcknowledgmentsRole.js';
 import docAfterwordRole from './dpub/docAfterwordRole.js';

@@ -1,3 +1,4 @@
+// Modified from https://github.com/A11yance/aria-query
 import commandRole from './abstract/commandRole.js';
 import compositeRole from './abstract/compositeRole.js';
 import inputRole from './abstract/inputRole.js';

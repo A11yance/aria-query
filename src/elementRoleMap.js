@@ -1,3 +1,4 @@
+// Modified from https://github.com/A11yance/aria-query
 /** @import { ARIARoleDefinitionKey, ARIARoleRelationConcept, ARIARoleRelationConceptAttribute } from './types.js' */
 import { create_map } from './util/create_map.js';
 import rolesMap from './rolesMap.js';

@@ -1,3 +1,4 @@
+// Modified from https://github.com/A11yance/aria-query
 import alertRole from './literal/alertRole.js';
 import alertdialogRole from './literal/alertdialogRole.js';
 import applicationRole from './literal/applicationRole.js';
