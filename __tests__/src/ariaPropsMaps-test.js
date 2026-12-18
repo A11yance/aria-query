@@ -1,6 +1,6 @@
 // Modified from https://github.com/A11yance/aria-query
 import test from 'tape';
-import deepEqual from 'deep-equal-json';
+import { isDeepStrictEqual as deepEqual } from 'node:util';
 
 import ariaPropsMap from '../../src/ariaPropsMap.js';
 import rolesMap from '../../src/rolesMap.js';

@@ -1,4 +1,4 @@
-import inspect from 'object-inspect';
+import { inspect } from 'node:util';
 
 export default function testForEach(t, map, entriesList, predicate) {
 	t.test('forEach()', (st) => {
