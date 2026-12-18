@@ -190,6 +190,12 @@ ARIA roles are mapped to the HTML Elements with the same inherent role. Some rol
 ]
 ```
 
+## Acknowledgments
+
+We want to thank [J. Renée Beach](https://github.com/jessebeach) and the other [contributors](https://github.com/A11yance/aria-query/graphs/contributors) for their original work on [`aria-query`](https://github.com/A11yance/aria-query), which this package is forked from.
+
 ## License
 
 Copyright (c) 2021 A11yance
+
+Copyright (c) 2026 The Svelte Team
