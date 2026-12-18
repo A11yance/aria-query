@@ -2,6 +2,7 @@
   "name": "@sveltejs/aria-query",
   "version": "0.0.0",
   "description": "Programmatic access to the ARIA specification",
+  "type": "module",
   "main": "lib/index.js",
   "files": [
     "lib"

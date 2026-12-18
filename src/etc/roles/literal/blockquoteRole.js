@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const blockquoteRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const blockquoteRole = {
   abstract: false,
   accessibleNameRequired: false,
   baseConcepts: [],

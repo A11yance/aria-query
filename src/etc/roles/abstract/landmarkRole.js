@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const landmarkRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const landmarkRole = {
   abstract: true,
   accessibleNameRequired: false,
   baseConcepts: [],

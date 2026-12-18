@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const alertdialogRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const alertdialogRole = {
   abstract: false,
   accessibleNameRequired: true,
   baseConcepts: [],

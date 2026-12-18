@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const docEpigraphRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const docEpigraphRole = {
   abstract: false,
   accessibleNameRequired: false,
   baseConcepts: [],

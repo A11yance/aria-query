@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const docPagebreakRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const docPagebreakRole = {
   abstract: false,
   accessibleNameRequired: true,
   baseConcepts: [],

@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const graphicsDocumentRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const graphicsDocumentRole = {
   abstract: false,
   accessibleNameRequired: true,
   baseConcepts: [],

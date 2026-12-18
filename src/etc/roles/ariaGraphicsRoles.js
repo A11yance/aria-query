@@ -1,11 +1,9 @@
-/**
- * @flow
- */
-import graphicsDocumentRole from './graphics/graphicsDocumentRole';
-import graphicsObjectRole from './graphics/graphicsObjectRole';
-import graphicsSymbolRole from './graphics/graphicsSymbolRole';
+import graphicsDocumentRole from './graphics/graphicsDocumentRole.js';
+import graphicsObjectRole from './graphics/graphicsObjectRole.js';
+import graphicsSymbolRole from './graphics/graphicsSymbolRole.js';
 
-const ariaGraphicsRoles: RoleDefinitions = [
+/** @type {import('../../types.js').RoleDefinitions} */
+const ariaGraphicsRoles = [
   ['graphics-document', graphicsDocumentRole],
   ['graphics-object', graphicsObjectRole],
   ['graphics-symbol', graphicsSymbolRole]

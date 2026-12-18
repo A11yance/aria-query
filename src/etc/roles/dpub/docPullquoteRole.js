@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const docPullquoteRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const docPullquoteRole = {
   abstract: false,
   accessibleNameRequired: false,
   baseConcepts: [],

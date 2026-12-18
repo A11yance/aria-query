@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const checkboxRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const checkboxRole = {
   abstract: false,
   accessibleNameRequired: true,
   baseConcepts: [],

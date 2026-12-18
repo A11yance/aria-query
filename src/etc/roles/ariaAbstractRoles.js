@@ -1,20 +1,18 @@
-/**
- * @flow
- */
-import commandRole from './abstract/commandRole';
-import compositeRole from './abstract/compositeRole';
-import inputRole from './abstract/inputRole';
-import landmarkRole from './abstract/landmarkRole';
-import rangeRole from './abstract/rangeRole';
-import roletypeRole from './abstract/roletypeRole';
-import sectionRole from './abstract/sectionRole';
-import sectionheadRole from './abstract/sectionheadRole';
-import selectRole from './abstract/selectRole';
-import structureRole from './abstract/structureRole';
-import widgetRole from './abstract/widgetRole';
-import windowRole from './abstract/windowRole';
+import commandRole from './abstract/commandRole.js';
+import compositeRole from './abstract/compositeRole.js';
+import inputRole from './abstract/inputRole.js';
+import landmarkRole from './abstract/landmarkRole.js';
+import rangeRole from './abstract/rangeRole.js';
+import roletypeRole from './abstract/roletypeRole.js';
+import sectionRole from './abstract/sectionRole.js';
+import sectionheadRole from './abstract/sectionheadRole.js';
+import selectRole from './abstract/selectRole.js';
+import structureRole from './abstract/structureRole.js';
+import widgetRole from './abstract/widgetRole.js';
+import windowRole from './abstract/windowRole.js';
 
-const ariaAbstractRoles: RoleDefinitions = [
+/** @type {import('../../types.js').RoleDefinitions} */
+const ariaAbstractRoles = [
   ['command', commandRole],
   ['composite', compositeRole],
   ['input', inputRole],

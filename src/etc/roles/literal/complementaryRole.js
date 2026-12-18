@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const complementaryRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const complementaryRole = {
   abstract: false,
   accessibleNameRequired: false,
   baseConcepts: [],

@@ -1,7 +1,5 @@
-/**
- * @flow
- */
-const rowgroupRole: ARIARoleDefinition = {
+/** @type {import('../../../types.js').ARIARoleDefinition} */
+const rowgroupRole = {
   abstract: false,
   accessibleNameRequired: false,
   baseConcepts: [],
