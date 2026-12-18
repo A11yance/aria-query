@@ -14,7 +14,7 @@ function role_elements() {
 		/** @type {ARIARoleRelationConcept[]} */
 		const concepts = [];
 
-		for (const relation of [...role.baseConcepts, ...role.relatedConcepts]) {
+		for (const relation of role.relatedConcepts) {
 			if (relation.module === 'HTML' && relation.concept != null) {
 				concepts.push(relation.concept);
 			}
