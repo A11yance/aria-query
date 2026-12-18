@@ -2,14 +2,13 @@
 
 // Modified from https://github.com/A11yance/aria-query
 
-// Generates src/etc/roles from scripts/roles.json. Each role's superClass is
+// Generates src/etc/roles.js from scripts/roles.json. Each role's superClass is
 // expanded into every chain up to the root, and props it inherits without a
 // default value are dropped so that rolesMap can merge in the inherited ones.
 
 import fs from 'node:fs';
-import path from 'node:path';
 
-const out_dir = 'src/etc/roles';
+const out_file = 'src/etc/roles.js';
 
 // Apache-2.0 section 4(b) requires changed files to say so
 const notice = '// Modified from https://github.com/A11yance/aria-query';
@@ -17,75 +16,38 @@ const notice = '// Modified from https://github.com/A11yance/aria-query';
 /** @type {Record<string, any>} */
 const roles = JSON.parse(fs.readFileSync('scripts/roles.json', 'utf8'));
 
-/** @type {Record<string, Array<[string, string]>>} folder -> [role, variable] */
-const folders = { literal: [], abstract: [], dpub: [], graphics: [] };
+/** @type {Record<string, string[]>} roles are listed abstract first, then literal, DPUB and graphics */
+const groups = { abstract: [], literal: [], dpub: [], graphics: [] };
 
 for (const name of Object.keys(roles)) {
-	folders[folder_for(name)].push([name, variable_for(name)]);
+	groups[group_for(name)].push(name);
 }
 
-/** @type {Map<string, string>} file -> content */
-const files = new Map();
+// All roles go in one module because loading one file per role made importing
+// the package take more than twice as long
+const content = [
+	notice,
+	"/** @type {import('../types.js').RoleDefinitions} */",
+	'const roles = [',
+	...Object.values(groups)
+		.flat()
+		.map((name) => `  [${quote(name)}, ${serialize(role_definition(name), 1)}],`),
+	'];',
+	'',
+	'export default roles;',
+	''
+].join('\n');
 
-for (const [folder, entries] of Object.entries(folders)) {
-	for (const [name, variable] of entries) {
-		files.set(
-			path.join(folder, `${variable}.js`),
-			[
-				notice,
-				"/** @type {import('../../../types.js').ARIARoleDefinition} */",
-				`const ${variable} = ${serialize(role_definition(name), 0)};`,
-				'',
-				`export default ${variable};`,
-				''
-			].join('\n')
-		);
-	}
-
-	const list = `aria${folder[0].toUpperCase()}${folder.slice(1)}Roles`;
-	files.set(
-		`${list}.js`,
-		[
-			notice,
-			...entries.map(([, variable]) => `import ${variable} from './${folder}/${variable}.js';`),
-			'',
-			"/** @type {import('../../types.js').RoleDefinitions} */",
-			`const ${list} = [`,
-			entries.map(([name, variable]) => `  ['${name}', ${variable}]`).join(',\n'),
-			'];',
-			'',
-			`export default ${list};`,
-			''
-		].join('\n')
-	);
-}
-
-// Only clear the output once everything has been generated, so that roles
-// removed from the JSON lose their files and a bad JSON leaves src untouched
-fs.rmSync(out_dir, { recursive: true, force: true });
-
-for (const [file, content] of files) {
-	fs.mkdirSync(path.dirname(path.join(out_dir, file)), { recursive: true });
-	fs.writeFileSync(path.join(out_dir, file), content);
-}
-
-console.log(`Wrote ${files.size} files to ${out_dir}`);
+fs.mkdirSync('src/etc', { recursive: true });
+fs.writeFileSync(out_file, content);
+console.log(`Wrote ${out_file}`);
 
 /** @param {string} name */
-function folder_for(name) {
+function group_for(name) {
 	if (roles[name].abstract) return 'abstract';
 	if (name.startsWith('doc-')) return 'dpub';
 	if (name.startsWith('graphics-')) return 'graphics';
 	return 'literal';
-}
-
-/**
- * `doc-pagebreak` -> `docPagebreakRole`
- * @param {string} name
- */
-function variable_for(name) {
-	const [first, ...rest] = name.split('-');
-	return first + rest.map((part) => part[0].toUpperCase() + part.slice(1)).join('') + 'Role';
 }
 
 /**

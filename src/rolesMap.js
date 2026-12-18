@@ -1,16 +1,12 @@
 // Modified from https://github.com/A11yance/aria-query
-import ariaAbstractRoles from './etc/roles/ariaAbstractRoles.js';
-import ariaLiteralRoles from './etc/roles/ariaLiteralRoles.js';
-import ariaDpubRoles from './etc/roles/ariaDpubRoles.js';
-import ariaGraphicsRoles from './etc/roles/ariaGraphicsRoles.js';
+import role_definitions from './etc/roles.js';
 import { create_map } from './util/create_map.js';
 
 /**
  * Lists every role, with the props each one inherits from its superclasses merged in
  */
 function build_roles() {
-	/** @type {import('./types.js').RoleDefinitions} */
-	const roles = [...ariaAbstractRoles, ...ariaLiteralRoles, ...ariaDpubRoles, ...ariaGraphicsRoles];
+	const roles = role_definitions;
 
 	for (const [, definition] of roles) {
 		// Conglomerate the properties
