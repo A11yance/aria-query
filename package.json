@@ -1,6 +1,6 @@
 {
   "name": "@sveltejs/aria-query",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Programmatic access to the ARIA specification",
   "type": "module",
   "exports": {
@@ -14,14 +14,14 @@
   ],
   "sideEffects": false,
   "scripts": {
-    "lint": "oxfmt --check . && eslint",
+    "lint": "oxfmt --check . && eslint && pnpm change check",
     "format": "oxfmt .",
     "types": "node node_modules/@typescript/native/bin/tsc && node node_modules/@typescript/native/bin/tsc -p scripts",
     "pretest": "pnpm lint && pnpm types",
     "tests-only": "vitest run",
     "test": "pnpm tests-only",
-    "changeset:version": "changeset version",
-    "changeset:publish": "changeset publish"
+    "changeset:version": "node .changeset/links.js && pnpm version -r --no-git-checks && node .changeset/verify.js",
+    "changeset:publish": "pnpm publish -r --access public --no-git-checks --report-summary; status=$?; jq -c '.publishedPackages[] | {type: \"git-tag\", packageName: .name, tag: \"v\\(.version)\"}' pnpm-publish-summary.json >> \"$CHANGESETS_OUTPUT\" && exit $status"
   },
   "repository": {
     "type": "git",
@@ -38,8 +38,6 @@
   },
   "homepage": "https://github.com/sveltejs/aria-query#readme",
   "devDependencies": {
-    "@changesets/changelog-github": "2.0.1",
-    "@changesets/cli": "^3.0.0",
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^5.10.0",
     "@sveltejs/eslint-config": "^10.0.4",

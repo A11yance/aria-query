@@ -24,3 +24,6 @@ minimumReleaseAgeExclude:
   - '@typescript/typescript-win32-arm64@7.1.2'
   - '@typescript/typescript-win32-x64@7.1.2'
 blockExoticSubdeps: true
+versioning:
+  changelog:
+    storage: repository
