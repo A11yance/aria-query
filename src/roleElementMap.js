@@ -1,73 +1,30 @@
+/** @import { ARIARoleDefinitionKey, ARIARoleRelationConcept } from './types.js' */
+import { create_map } from './util/create_map.js';
+import rolesMap from './rolesMap.js';
+
 /**
- * @flow
+ * Lists each role with the HTML concepts related to it
  */
+function role_elements() {
+  /** @type {Array<[ARIARoleDefinitionKey, ARIARoleRelationConcept[]]>} */
+  const roleElement = [];
 
-import iterationDecorator from "./util/iterationDecorator";
-import rolesMap from './rolesMap';
+  for (const [key, role] of rolesMap.entries()) {
+    /** @type {ARIARoleRelationConcept[]} */
+    const concepts = [];
 
-type ARIARoleRelationConcepts = Array<ARIARoleRelationConcept>;
-type RoleElementRelation = [ARIARoleDefinitionKey, ARIARoleRelationConcepts];
-type RoleElementRelations = Array<RoleElementRelation>;
-
-const roleElement: RoleElementRelations = [];
-
-const keys = rolesMap.keys();
-
-for (let i = 0; i < keys.length; i++) {
-  const key: ARIARoleDefinitionKey = keys[i];
-  const role = rolesMap.get(key);
-  const relationConcepts: ARIARoleRelationConcepts = [];
-  if (role) {
-    const concepts = [].concat(role.baseConcepts, role.relatedConcepts);
-    for (let k = 0; k < concepts.length; k++) {
-      const relation: ARIARoleRelation = concepts[k];
-      if (relation.module === 'HTML') {
-        const concept = relation.concept;
-        if (concept != null) {
-          relationConcepts.push(concept);
-        }
+    for (const relation of [...role.baseConcepts, ...role.relatedConcepts]) {
+      if (relation.module === 'HTML' && relation.concept != null) {
+        concepts.push(relation.concept);
       }
     }
-    if (relationConcepts.length > 0) {
-      roleElement.push([key, relationConcepts]);
+
+    if (concepts.length > 0) {
+      roleElement.push([key, concepts]);
     }
   }
+
+  return roleElement;
 }
 
-const roleElementMap: TAriaQueryMap<
-  RoleElementRelations,
-  ARIARoleDefinitionKey,
-  ARIARoleRelationConcepts,
-> = {
-  entries: function (): RoleElementRelations {
-    return roleElement;
-  },
-  forEach: function (
-    fn: (ARIARoleRelationConcepts, ARIARoleDefinitionKey, RoleElementRelations) => void,
-    thisArg: any = null,
-  ): void {
-    for (let [key, values] of roleElement) {
-      fn.call(thisArg, values, key, roleElement);
-    }
-  },
-  get: function (key: ARIARoleDefinitionKey): ?ARIARoleRelationConcepts {
-    const item = roleElement.filter(tuple => (tuple[0] === key) ? true : false)[0];
-    return item && item[1];
-  },
-  has: function (key: ARIARoleDefinitionKey): boolean {
-    return !!roleElementMap.get(key);
-  },
-  keys: function (): Array<ARIARoleDefinitionKey> {
-    return roleElement.map(([key]) => key);
-  },
-  values: function (): Array<ARIARoleRelationConcepts> {
-    return roleElement.map(([, values]) => values);
-  }
-};
-
-export default (
-  iterationDecorator(
-    roleElementMap,
-    roleElementMap.entries(),
-  ): TAriaQueryMap<RoleElementRelations, ARIARoleDefinitionKey, ARIARoleRelationConcepts>
-);
+export default /*#__PURE__*/ create_map(/*#__PURE__*/ role_elements());

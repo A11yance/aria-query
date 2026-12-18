@@ -1,172 +1,76 @@
+/** @import { ARIARoleDefinitionKey, ARIARoleRelationConcept, ARIARoleRelationConceptAttribute } from './types.js' */
+import { create_map } from './util/create_map.js';
+import rolesMap from './rolesMap.js';
+
 /**
- * @flow
+ * Lists each HTML concept with the roles related to it
  */
+function element_roles() {
+  /** @type {Array<[ARIARoleRelationConcept, ARIARoleDefinitionKey[]]>} */
+  const elementRoles = [];
 
-import iterationDecorator from "./util/iterationDecorator";
-import rolesMap from './rolesMap';
+  for (const [key, role] of rolesMap.entries()) {
+    for (const relation of [...role.baseConcepts, ...role.relatedConcepts]) {
+      const concept = relation.concept;
+      if (relation.module !== 'HTML' || !concept) continue;
 
-type RoleSet = Array<ARIARoleDefinitionKey>;
-type ElementARIARoleRelationTuple = [ARIARoleRelationConcept, RoleSet]
-type ElementARIARoleRelations = Array<ElementARIARoleRelationTuple>;
+      const existing = elementRoles.find((entry) => concept_equals(entry[0], concept));
+      const roles = existing ? existing[1] : [];
 
-const elementRoles: ElementARIARoleRelations = [];
+      if (!roles.includes(key)) {
+        roles.push(key);
+      }
 
-const keys = rolesMap.keys();
-
-for (let i = 0; i < keys.length; i++) {
-  const key: ARIARoleDefinitionKey = keys[i];
-  const role = rolesMap.get(key);
-  if (role) {
-    const concepts = [].concat(role.baseConcepts, role.relatedConcepts);
-    for (let k = 0; k < concepts.length; k++) {
-      const relation: ARIARoleRelation = concepts[k];
-      if (relation.module === 'HTML') {
-        const concept = relation.concept;
-        if (concept) {
-          const elementRoleRelation: ?ElementARIARoleRelationTuple = elementRoles.filter(relation => ariaRoleRelationConceptEquals(relation[0], concept))[0];
-          let roles: RoleSet;
-
-          if (elementRoleRelation) {
-            roles = elementRoleRelation[1];
-          } else {
-            roles = [];
-          }
-          let isUnique = true;
-          for (let i = 0; i < roles.length; i++) {
-            if (roles[i] === key) {
-              isUnique = false;
-              break;
-            }
-          }
-          if (isUnique) {
-            roles.push(key);
-          }
-          if (!elementRoleRelation) {
-            elementRoles.push([concept, roles]);
-          }
-        }
+      if (!existing) {
+        elementRoles.push([concept, roles]);
       }
     }
   }
+
+  return elementRoles;
 }
 
-const elementRoleMap: TAriaQueryMap<
-  ElementARIARoleRelations,
-  ARIARoleRelationConcept,
-  RoleSet,
-> = {
-  entries: function (): ElementARIARoleRelations {
-    return elementRoles;
-  },
-  forEach: function (
-    fn: (RoleSet, ARIARoleRelationConcept, ElementARIARoleRelations) => void,
-    thisArg: any = null,
-  ): void {
-    for (let [key, values] of elementRoles) {
-      fn.call(thisArg, values, key, elementRoles);
-    }
-  },
-  get: function (key: ARIARoleRelationConcept): ?RoleSet {
-    const item = elementRoles.filter(tuple => (
-      key.name === tuple[0].name
-      && ariaRoleRelationConceptAttributeEquals(key.attributes, tuple[0].attributes)
-    ))[0];
-    return item && item[1];
-  },
-  has: function (key: ARIARoleRelationConcept): boolean {
-    return !!elementRoleMap.get(key);
-  },
-  keys: function (): Array<ARIARoleRelationConcept> {
-    return elementRoles.map(([key]) => key);
-  },
-  values: function (): Array<RoleSet> {
-    return elementRoles.map(([, values]) => values);
-  },
-};
+/**
+ * Whether two optional arrays are both absent, or have equal items in the same order
+ * @template T
+ * @param {T[] | undefined} a
+ * @param {T[] | undefined} b
+ * @param {(a: T, b: T) => boolean} [item_equals]
+ */
+function array_equals(a, b, item_equals = (a, b) => a === b) {
+  if (a === undefined || b === undefined) return a === b;
+  return a.length === b.length && a.every((item, i) => item_equals(item, b[i]));
+}
 
-function ariaRoleRelationConceptEquals(a: ARIARoleRelationConcept, b: ARIARoleRelationConcept): boolean {
+/**
+ * @param {ARIARoleRelationConceptAttribute[] | undefined} a
+ * @param {ARIARoleRelationConceptAttribute[] | undefined} b
+ */
+function attributes_equal(a, b) {
+  return array_equals(
+    a,
+    b,
+    (a, b) =>
+      a.name === b.name &&
+      a.value === b.value &&
+      array_equals(a.constraints, b.constraints),
+  );
+}
+
+/**
+ * @param {ARIARoleRelationConcept} a
+ * @param {ARIARoleRelationConcept} b
+ */
+function concept_equals(a, b) {
   return (
     a.name === b.name &&
-    ariaRoleRelationConstraintsEquals(a.constraints, b.constraints) &&
-    ariaRoleRelationConceptAttributeEquals(a.attributes, b.attributes)
-  )
+    array_equals(a.constraints, b.constraints) &&
+    attributes_equal(a.attributes, b.attributes)
+  );
 }
 
-function ariaRoleRelationConstraintsEquals(a?: ARIARoleRelationConcept['constraints'], b?: ARIARoleRelationConcept['constraints']): boolean {
-  if (a === undefined && b !== undefined) {
-    return false;
-  }
-
-  if (a !== undefined && b === undefined) {
-    return false;
-  }
-
-  if (a !== undefined && b !== undefined) {
-    if (a.length !== b.length) {
-      return false;
-    }
-
-    for (let i = 0; i < a.length; i++) {
-      if (a[i] !== b[i]) {
-        return false;
-      }
-    }
-  }
-
-  return true;
-}
-
-function ariaRoleRelationConceptAttributeEquals(
-  a?: Array<ARIARoleRelationConceptAttribute>,
-  b?: Array<ARIARoleRelationConceptAttribute>,
-): boolean {
-
-  if (a === undefined && b !== undefined) {
-    return false;
-  }
-
-  if (a !== undefined && b === undefined) {
-    return false;
-  }
-
-  if (a !== undefined && b !== undefined) {
-    if (a.length !== b.length) {
-      return false;
-    }
-
-    for (let i = 0; i < a.length; i++) {
-      if (a[i].name !== b[i].name || a[i].value !== b[i].value) {
-        return false;
-      }
-
-      if (a[i].constraints === undefined && b[i].constraints !== undefined) {
-        return false;
-      }
-
-      if (a[i].constraints !== undefined && b[i].constraints === undefined) {
-        return false
-      }
-
-      if (a[i].constraints !== undefined && b[i].constraints !== undefined) {
-        if (a[i].constraints.length !== b[i].constraints.length) {
-          return false;
-        }
-
-        for (let j = 0; j < a[i].constraints.length; j++) {
-          if (a[i].constraints[j] !== b[i].constraints[j]) {
-            return false;
-          }
-        }
-      }
-    }
-  }
-
-  return true;
-}
-
-export default (
-  iterationDecorator(
-    elementRoleMap,
-    elementRoleMap.entries(),
-  ): TAriaQueryMap<ElementARIARoleRelations, ARIARoleRelationConcept, RoleSet>
+// lookups ignore `constraints` on the concept itself, and only compare the name and attributes
+export default /*#__PURE__*/ create_map(
+  /*#__PURE__*/ element_roles(),
+  (a, b) => a.name === b.name && attributes_equal(a.attributes, b.attributes),
 );
