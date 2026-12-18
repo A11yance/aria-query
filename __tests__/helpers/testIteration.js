@@ -1,7 +1,7 @@
 import inspect from 'object-inspect';
 
 export default function testIteration(t, map, entriesList, expectedLength, predicate) {
-    t.test('iteration', { skip: typeof Symbol === 'undefined' }, (st) => {
+    t.test('iteration', (st) => {
       st.notEqual(map[Symbol.iterator], undefined, 'has an iterator defined');
       st.equal([...map].length, expectedLength, 'has a specific length');
 
