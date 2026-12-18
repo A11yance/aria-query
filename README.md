@@ -14,7 +14,7 @@ node ./scripts/breakUpAriaJSON.js
 git add scripts/roles.json src/etc
 ```
 
-It should work with Node version 6.11.2 or later.
+It needs Node 18 or later.
 
 ## Utilities
 
