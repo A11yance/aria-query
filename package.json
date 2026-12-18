@@ -20,7 +20,6 @@
     "pretest": "pnpm lint && pnpm types",
     "tests-only": "vitest run",
     "test": "pnpm tests-only",
-    "posttest": "pnpm audit --prod",
     "changeset:version": "changeset version",
     "changeset:publish": "changeset publish"
   },

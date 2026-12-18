@@ -11,7 +11,7 @@ function element_roles() {
 	const elementRoles = [];
 
 	for (const [key, role] of rolesMap.entries()) {
-		for (const relation of [...role.baseConcepts, ...role.relatedConcepts]) {
+		for (const relation of role.relatedConcepts) {
 			const concept = relation.concept;
 			if (relation.module !== 'HTML' || !concept) continue;
 

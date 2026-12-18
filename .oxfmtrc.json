@@ -4,7 +4,7 @@
 	"trailingComma": "none",
 	"printWidth": 100,
 	"sortPackageJson": false,
-	"ignorePatterns": [".changeset", "CHANGELOG.md", "pnpm-lock.yaml", "src/etc", "**/node_modules"],
+	"ignorePatterns": [".changeset", "CHANGELOG.md", "pnpm-lock.yaml", "src/etc"],
 	"overrides": [
 		{
 			"files": ["README.md", "package.json"],
