@@ -30,8 +30,7 @@ jobs:
         with:
           runtime: node@${{ matrix.node-version }}
           cache: true
-      - run: pnpm build:tests
-      - run: pnpm tests-built
+      - run: pnpm tests-only
 
   lint:
     name: Lint

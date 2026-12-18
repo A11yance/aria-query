@@ -3,24 +3,23 @@
   "version": "0.0.0",
   "description": "Programmatic access to the ARIA specification",
   "type": "module",
-  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
   "files": [
-    "lib"
+    "src"
   ],
+  "sideEffects": false,
   "scripts": {
-    "prepack": "npm run build",
-    "prebuild": "rimraf lib",
-    "build": "babel src --out-dir lib",
     "lint": "eslint --ext=js,mjs .",
-    "prepublishOnly": "npm run build",
     "types": "tsc",
     "pretest": "pnpm lint && pnpm types",
-    "build:tests": "npm run build && rimraf __tests-built__ && BABEL_ENV=test babel __tests__ --out-dir __tests-built__",
-    "tests-built": "nyc tape --strict -r array.from/auto '__tests-built__/**/*.js'",
-    "tests-only": "nyc tape --strict -r @babel/register '__tests__/**/*.js'",
-    "test": "npm run tests-only",
+    "tests-only": "tape --strict '__tests__/**/*.js'",
+    "test": "pnpm tests-only",
     "posttest": "pnpm audit --prod",
-    "output_as_hack": "babel-node ./scripts/output_as_hack.js",
     "changeset:version": "changeset version",
     "changeset:publish": "changeset publish"
   },
@@ -39,35 +38,16 @@
   },
   "homepage": "https://github.com/sveltejs/aria-query#readme",
   "devDependencies": {
-    "@babel/cli": "^7.25.6",
-    "@babel/core": "^7.25.2",
-    "@babel/eslint-parser": "^7.25.1",
-    "@babel/node": "^7.25.0",
-    "@babel/plugin-transform-react-jsx": "^7.25.2",
-    "@babel/preset-env": "^7.25.4",
-    "@babel/register": "^7.24.6",
     "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "^3.0.0",
-    "array.from": "^1.1.6",
     "array.prototype.some": "^1.1.6",
-    "babel-plugin-module-resolver": "^5.0.2",
     "commander": "^9.4.1",
     "deep-equal-json": "^1.0.0",
-    "eslint": "^8.57.0",
-    "mock-property": "^1.1.0",
-    "nyc": "^10.3.2",
+    "eslint": "^8.57.1",
     "object-inspect": "^1.13.2",
-    "object.values": "^1.2.0",
-    "rimraf": "^2.7.1",
     "tape": "^5.9.0",
     "typescript": "^7.1.2"
   },
-  "browserslist": [
-    ">0.2%",
-    "not dead",
-    "not op_mini all",
-    "ie 11"
-  ],
   "engines": {
     "node": ">=18"
   },

@@ -2,10 +2,10 @@ import test from 'tape';
 import deepEqual from 'deep-equal-json';
 import some from 'array.prototype.some';
 
-import elementRoleMap from 'aria-query/src/elementRoleMap';
+import elementRoleMap from '../../src/elementRoleMap.js';
 
-import testIteration from '../helpers/testIteration';
-import testForEach from '../helpers/testForEach';
+import testIteration from '../helpers/testIteration.js';
+import testForEach from '../helpers/testForEach.js';
 
 const entriesList = [
   [{"name": "article"}, ["article"]],

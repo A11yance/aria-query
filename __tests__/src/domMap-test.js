@@ -1,10 +1,10 @@
 import test from 'tape';
 import deepEqual from 'deep-equal-json';
 
-import domMap from 'aria-query/src/domMap';
+import domMap from '../../src/domMap.js';
 
-import testIteration from '../helpers/testIteration';
-import testForEach from '../helpers/testForEach';
+import testIteration from '../helpers/testIteration.js';
+import testForEach from '../helpers/testForEach.js';
 
 const entriesList = [
   ["a", {"reserved": false}],

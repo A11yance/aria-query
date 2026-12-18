@@ -1,11 +1,11 @@
 import test from 'tape';
 import deepEqual from 'deep-equal-json';
 
-import ariaPropsMap from 'aria-query/src/ariaPropsMap';
-import rolesMap from 'aria-query/src/rolesMap';
+import ariaPropsMap from '../../src/ariaPropsMap.js';
+import rolesMap from '../../src/rolesMap.js';
 
-import testIteration from '../helpers/testIteration';
-import testForEach from '../helpers/testForEach';
+import testIteration from '../helpers/testIteration.js';
+import testForEach from '../helpers/testForEach.js';
 
 const entriesList = [
   ['aria-activedescendant', {'type': 'id'}],

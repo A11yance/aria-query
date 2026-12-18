@@ -1,6 +1,6 @@
-#!/usr/bin/env node --harmony
+#!/usr/bin/env node
 
-var program = require('commander');
+import { program } from 'commander';
 
 program
   .version('0.7.0')
@@ -11,32 +11,34 @@ program
   .option('--roles', 'output roles')
   .parse(process.argv);
 
+const options = program.opts();
+
 const output = Object.create(null);
 
-if (program.ariaprops) {
-  output['ariaprops'] = [...require('../lib/ariaPropsMap.js').default];
+if (options.ariaprops) {
+  output['ariaprops'] = [...(await import('../src/ariaPropsMap.js')).default];
 }
-if (program.dom) {
-  output['dom'] = [...require('../lib/domMap.js').default];
+if (options.dom) {
+  output['dom'] = [...(await import('../src/domMap.js')).default];
 }
-if (program.elementrole) {
-  const elementRole = [...require('../lib/elementRoleMap.js').default];
+if (options.elementrole) {
+  const elementRole = [...(await import('../src/elementRoleMap.js')).default];
   const elementRoleConverted = [];
   for (let [key, value] of elementRole) {
     elementRoleConverted.push([key, [...value]]);
   }
   output['elementrole'] = elementRoleConverted;
 }
-if (program.roleelement) {
-  const roleElement = [...require('../lib/roleElementMap.js').default];
+if (options.roleelement) {
+  const roleElement = [...(await import('../src/roleElementMap.js')).default];
   const roleElementConverted = Object.create(null);
   for (let [key, value] of roleElement) {
     roleElementConverted[key] = [...value];
   }
   output['roleelement'] = roleElementConverted;
 }
-if (program.roles) {
-  output['roles'] = [...require('../lib/rolesMap.js').default];
+if (options.roles) {
+  output['roles'] = [...(await import('../src/rolesMap.js')).default];
 }
 
 if (Object.keys(output).length) {

@@ -3,10 +3,10 @@ import inspect from 'object-inspect';
 import deepEqual from 'deep-equal-json';
 import some from 'array.prototype.some';
 
-import roleElementMap from 'aria-query/src/roleElementMap';
+import roleElementMap from '../../src/roleElementMap.js';
 
-import testIteration from '../helpers/testIteration';
-import testForEach from '../helpers/testForEach';
+import testIteration from '../helpers/testIteration.js';
+import testForEach from '../helpers/testForEach.js';
 
 const entriesList = [
   ["article", [{"name": "article"}]],

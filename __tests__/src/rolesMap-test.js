@@ -1,10 +1,10 @@
 import test from 'tape';
 
-import rolesMap from 'aria-query/src/rolesMap';
-import ariaPropsMap from 'aria-query/src/ariaPropsMap';
+import rolesMap from '../../src/rolesMap.js';
+import ariaPropsMap from '../../src/ariaPropsMap.js';
 
-import testIteration from '../helpers/testIteration';
-import testForEach from '../helpers/testForEach';
+import testIteration from '../helpers/testIteration.js';
+import testForEach from '../helpers/testForEach.js';
 
 const entriesList = [
   ["alert", null],
