@@ -187,6 +187,12 @@ importers:
       '@babel/node':
         specifier: ^7.25.0
         version: 7.29.17(@babel/core@7.29.20(supports-color@7.2.0))
+      '@babel/plugin-syntax-flow':
+        specifier: ^7.29.17
+        version: 7.29.17(@babel/core@7.29.20(supports-color@7.2.0))
+      '@babel/plugin-transform-flow-strip-types':
+        specifier: ^7.29.17
+        version: 7.29.17(@babel/core@7.29.20(supports-color@7.2.0))
       '@babel/plugin-transform-react-jsx':
         specifier: ^7.25.2
         version: 7.29.17(@babel/core@7.29.20(supports-color@7.2.0))(supports-color@7.2.0)

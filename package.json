@@ -41,6 +41,8 @@
     "@babel/core": "^7.25.2",
     "@babel/eslint-parser": "^7.25.1",
     "@babel/node": "^7.25.0",
+    "@babel/plugin-syntax-flow": "^7.29.17",
+    "@babel/plugin-transform-flow-strip-types": "^7.29.17",
     "@babel/plugin-transform-react-jsx": "^7.25.2",
     "@babel/preset-env": "^7.25.4",
     "@babel/preset-flow": "^7.24.7",
