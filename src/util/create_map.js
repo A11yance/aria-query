@@ -12,7 +12,8 @@ export function create_map(entries, equals = (a, b) => a === b) {
   /** @param {K} key */
   const get = (key) => entries.find((entry) => equals(key, entry[0]))?.[1];
 
-  return {
+  /** @type {import('../types.js').QueryMap<K, V>} */
+  const map = {
     entries: () => entries,
     forEach(fn, this_arg = null) {
       for (const [key, value] of entries) {
@@ -25,4 +26,11 @@ export function create_map(entries, equals = (a, b) => a === b) {
     values: () => entries.map(([, value]) => value),
     [Symbol.iterator]: () => entries[Symbol.iterator](),
   };
+
+  // keeps object spread and Object.assign from copying the iterator
+  return Object.defineProperty(map, Symbol.iterator, {
+    enumerable: false,
+    writable: false,
+    configurable: false,
+  });
 }

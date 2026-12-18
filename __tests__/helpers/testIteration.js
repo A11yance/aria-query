@@ -4,6 +4,7 @@ export default function testIteration(t, map, entriesList, expectedLength, predi
     t.test('iteration', (st) => {
       st.notEqual(map[Symbol.iterator], undefined, 'has an iterator defined');
       st.equal([...map].length, expectedLength, 'has a specific length');
+      st.deepEqual(Object.getOwnPropertySymbols({ ...map }), [], 'does not copy the iterator when spread into an object');
 
       st.test('supports the spread operator', (s2t) => {
         [...map].forEach(([obj, values]) => {
