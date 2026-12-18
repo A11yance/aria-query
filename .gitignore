@@ -1,6 +1,4 @@
 node_modules/
-reports/
-docs/
 
 # Only apps should have lockfiles
 npm-shrinkwrap.json
