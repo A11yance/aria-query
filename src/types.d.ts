@@ -1,9 +1,4 @@
-/* eslint-disable no-unused-vars */
-/**
- * @flow
- */
-
-type ARIAAbstractRole =
+export type ARIAAbstractRole =
   'command'
   | 'composite'
   | 'input'
@@ -17,7 +12,7 @@ type ARIAAbstractRole =
   | 'widget'
   | 'window';
 
-type ARIAWidgetRole =
+export type ARIAWidgetRole =
   | 'button'
   | 'checkbox'
   | 'gridcell'
@@ -38,7 +33,7 @@ type ARIAWidgetRole =
   | 'textbox'
   | 'treeitem';
 
-type ARIACompositeWidgetRole =
+export type ARIACompositeWidgetRole =
   'combobox'
   | 'grid'
   | 'listbox'
@@ -49,7 +44,7 @@ type ARIACompositeWidgetRole =
   | 'tree'
   | 'treegrid';
 
-type ARIADocumentStructureRole =
+export type ARIADocumentStructureRole =
   'application'
   | 'article'
   | 'blockquote'
@@ -90,7 +85,7 @@ type ARIADocumentStructureRole =
   | 'toolbar'
   | 'tooltip';
 
-type ARIALandmarkRole =
+export type ARIALandmarkRole =
   'banner'
   | 'complementary'
   | 'contentinfo'
@@ -100,21 +95,21 @@ type ARIALandmarkRole =
   | 'region'
   | 'search';
 
-type ARIALiveRegionRole =
+export type ARIALiveRegionRole =
   'alert'
   | 'log'
   | 'marquee'
   | 'status'
   | 'timer';
 
-type ARIAWindowRole =
+export type ARIAWindowRole =
   'alertdialog'
   | 'dialog';
 
-type ARIAUncategorizedRole =
+export type ARIAUncategorizedRole =
   'code';
 
-type ARIADPubRole =
+export type ARIADPubRole =
   | 'doc-abstract'
   | 'doc-acknowledgments'
   | 'doc-afterword'
@@ -157,12 +152,12 @@ type ARIADPubRole =
   | 'doc-tip'
   | 'doc-toc';
 
-type ARIAGraphicsRole =
+export type ARIAGraphicsRole =
   | 'graphics-document'
   | 'graphics-object'
   | 'graphics-symbol';
 
-type ARIARole =
+export type ARIARole =
   ARIAWidgetRole
   | ARIACompositeWidgetRole
   | ARIADocumentStructureRole
@@ -173,18 +168,18 @@ type ARIARole =
   | ARIADPubRole
   | ARIAGraphicsRole;
 
-type ARIARoleDefinitionKey =
+export type ARIARoleDefinitionKey =
   ARIAAbstractRole
   | ARIARole
   | ARIADPubRole
   | ARIAGraphicsRole;
 
-type ARIANameFromSources =
+export type ARIANameFromSources =
   'author'
   | 'contents'
   | 'prohibited';
 
-type ARIARoleDefinition = {|
+export type ARIARoleDefinition = {
   /* Abstract roles may not be used in HTML. */
   abstract: boolean,
   accessibleNameRequired: boolean,
@@ -195,7 +190,7 @@ type ARIARoleDefinition = {|
   childrenPresentational: boolean,
   nameFrom?: Array<ARIANameFromSources>,
   /* aria-* properties and states disallowed on this role. */
-  prohibitedProps: $Keys<ARIAPropertyMap>[],
+  prohibitedProps: Array<keyof ARIAPropertyMap>,
   /* aria-* properties and states allowed on this role. */
   props: ARIAPropertyMap,
   /* The concepts in related domains that inform behavior mappings. */
@@ -210,12 +205,12 @@ type ARIARoleDefinition = {|
   * role. Roles may have more than one inheritance chain, which is why
   * this property is an array of arrays and not a single array. */
   superClass: Array<Array<ARIAAbstractRole | ARIARole | ARIADPubRole>>,
-|};
+};
 
-type RoleDefinitionTuple = [ARIARoleDefinitionKey, ARIARoleDefinition];
-type RoleDefinitions = Array<RoleDefinitionTuple>;
+export type RoleDefinitionTuple = [ARIARoleDefinitionKey, ARIARoleDefinition];
+export type RoleDefinitions = Array<RoleDefinitionTuple>;
 
-type ARIAState =
+export type ARIAState =
   'aria-busy'
   | 'aria-checked'
   | 'aria-disabled'
@@ -226,7 +221,7 @@ type ARIAState =
   | 'aria-pressed'
   | 'aria-selected';
 
-type ARIAProperty =
+export type ARIAProperty =
   'aria-activedescendant'
   | 'aria-atomic'
   | 'aria-autocomplete'
@@ -271,62 +266,62 @@ type ARIAProperty =
   | 'aria-valuetext'
   | ARIAState;
 
-// {| [AriaProperty]?: mixed |}
-type ARIAPropertyMap = {|
-  'aria-activedescendant'?: mixed,
-  'aria-atomic'?: mixed,
-  'aria-autocomplete'?: mixed,
-  'aria-braillelabel'?: mixed,
-  'aria-brailleroledescription'?: mixed,
-  'aria-busy'?: mixed,
-  'aria-checked'?: mixed,
-  'aria-colcount'?: mixed,
-  'aria-colindex'?: mixed,
-  'aria-colspan'?: mixed,
-  'aria-controls'?: mixed,
-  'aria-current'?: ?ARIAPropertyCurrent,
-  'aria-describedby'?: mixed,
-  'aria-description'?: mixed,
-  'aria-details'?: mixed,
-  'aria-disabled'?: mixed,
-  'aria-dropeffect'?: mixed,
-  'aria-errormessage'?: mixed,
-  'aria-expanded'?: mixed,
-  'aria-flowto'?: mixed,
-  'aria-grabbed'?: mixed,
-  'aria-haspopup'?: mixed,
-  'aria-hidden'?: mixed,
-  'aria-invalid'?: mixed,
-  'aria-keyshortcuts'?: mixed,
-  'aria-label'?: mixed,
-  'aria-labelledby'?: mixed,
-  'aria-level'?: mixed,
-  'aria-live'?: mixed,
-  'aria-modal'?: mixed,
-  'aria-multiline'?: mixed,
-  'aria-multiselectable'?: mixed,
-  'aria-orientation'?: mixed,
-  'aria-owns'?: mixed,
-  'aria-placeholder'?: mixed,
-  'aria-posinset'?: mixed,
-  'aria-pressed'?: mixed,
-  'aria-readonly'?: mixed,
-  'aria-relevant'?: mixed,
-  'aria-required'?: mixed,
-  'aria-roledescription'?: mixed,
-  'aria-rowcount'?: mixed,
-  'aria-rowindex'?: mixed,
-  'aria-rowspan'?: mixed,
-  'aria-selected'?: mixed,
-  'aria-setsize'?: mixed,
-  'aria-sort'?: mixed,
-  'aria-valuemax'?: mixed,
-  'aria-valuemin'?: mixed,
-  'aria-valuenow'?: mixed,
-  'aria-valuetext'?: mixed,
-|};
+// { [AriaProperty]?: unknown }
+export type ARIAPropertyMap = {
+  'aria-activedescendant'?: unknown,
+  'aria-atomic'?: unknown,
+  'aria-autocomplete'?: unknown,
+  'aria-braillelabel'?: unknown,
+  'aria-brailleroledescription'?: unknown,
+  'aria-busy'?: unknown,
+  'aria-checked'?: unknown,
+  'aria-colcount'?: unknown,
+  'aria-colindex'?: unknown,
+  'aria-colspan'?: unknown,
+  'aria-controls'?: unknown,
+  'aria-current'?: ARIAPropertyCurrent | null | undefined,
+  'aria-describedby'?: unknown,
+  'aria-description'?: unknown,
+  'aria-details'?: unknown,
+  'aria-disabled'?: unknown,
+  'aria-dropeffect'?: unknown,
+  'aria-errormessage'?: unknown,
+  'aria-expanded'?: unknown,
+  'aria-flowto'?: unknown,
+  'aria-grabbed'?: unknown,
+  'aria-haspopup'?: unknown,
+  'aria-hidden'?: unknown,
+  'aria-invalid'?: unknown,
+  'aria-keyshortcuts'?: unknown,
+  'aria-label'?: unknown,
+  'aria-labelledby'?: unknown,
+  'aria-level'?: unknown,
+  'aria-live'?: unknown,
+  'aria-modal'?: unknown,
+  'aria-multiline'?: unknown,
+  'aria-multiselectable'?: unknown,
+  'aria-orientation'?: unknown,
+  'aria-owns'?: unknown,
+  'aria-placeholder'?: unknown,
+  'aria-posinset'?: unknown,
+  'aria-pressed'?: unknown,
+  'aria-readonly'?: unknown,
+  'aria-relevant'?: unknown,
+  'aria-required'?: unknown,
+  'aria-roledescription'?: unknown,
+  'aria-rowcount'?: unknown,
+  'aria-rowindex'?: unknown,
+  'aria-rowspan'?: unknown,
+  'aria-selected'?: unknown,
+  'aria-setsize'?: unknown,
+  'aria-sort'?: unknown,
+  'aria-valuemax'?: unknown,
+  'aria-valuemin'?: unknown,
+  'aria-valuenow'?: unknown,
+  'aria-valuetext'?: unknown,
+};
 
-type ARIAPropertyDefinition = {|
+export type ARIAPropertyDefinition = {
   type: 'string'
   | 'id'
   | 'idlist'
@@ -338,9 +333,9 @@ type ARIAPropertyDefinition = {|
   | 'tristate',
   values?: Array<string | boolean>,
   allowundefined?: boolean,
-|};
+};
 
-type ARIAPropertyCurrent =
+export type ARIAPropertyCurrent =
   'page'
   | 'step'
   | 'location'
@@ -351,15 +346,15 @@ type ARIAPropertyCurrent =
   | true
   | false;
 
-type ARIARoleRelation = {|
+export type ARIARoleRelation = {
   module?: string,
   concept?: ARIARoleRelationConcept,
-|};
+};
 
 /* The concept in a related domain that informs behavior mappings.
  * Related domains include: HTML, "Device Independence Delivery Unit", XForms,
  * and ARIA to name a few. */
-type ARIARoleRelationConcept = {|
+export type ARIARoleRelationConcept = {
   name: string,
   attributes?: Array<ARIARoleRelationConceptAttribute>,
   // These constraints are drawn from the mapping between ARIA and HTML:
@@ -380,9 +375,9 @@ type ARIARoleRelationConcept = {|
     | 'the size attribute value is greater than 1'
     | 'the multiple attribute is not set and the size attribute does not have a value greater than 1'
     | 'the list attribute is not set'>,
-|};
+};
 
-type ARIARoleRelationConceptAttribute = {|
+export type ARIARoleRelationConceptAttribute = {
   name: string,
   value?: string | number,
   // These constraints are drawn from the mapping between ARIA and HTML:
@@ -390,4 +385,158 @@ type ARIARoleRelationConceptAttribute = {|
   constraints?: Array<'undefined' // The attribute does not exist on the node: <a>
     | 'set' // The attribute has a value: <a b="c">
     | '>1'>,
-|};
+};
+
+
+export type TAriaQueryHTMLElement = 
+  'a'
+  | 'abbr'
+  | 'acronym'
+  | 'address'
+  | 'applet'
+  | 'area'
+  | 'article'
+  | 'aside'
+  | 'audio'
+  | 'b'
+  | 'base'
+  | 'bdi'
+  | 'bdo'
+  | 'big'
+  | 'blink'
+  | 'blockquote'
+  | 'body'
+  | 'br'
+  | 'button'
+  | 'canvas'
+  | 'caption'
+  | 'center'
+  | 'cite'
+  | 'code'
+  | 'col'
+  | 'colgroup'
+  | 'content'
+  | 'data'
+  | 'datalist'
+  | 'dd'
+  | 'del'
+  | 'details'
+  | 'dfn'
+  | 'dialog'
+  | 'dir'
+  | 'div'
+  | 'dl'
+  | 'dt'
+  | 'em'
+  | 'embed'
+  | 'fieldset'
+  | 'figcaption'
+  | 'figure'
+  | 'font'
+  | 'footer'
+  | 'form'
+  | 'frame'
+  | 'frameset'
+  | 'h1'
+  | 'h2'
+  | 'h3'
+  | 'h4'
+  | 'h5'
+  | 'h6'
+  | 'head'
+  | 'header'
+  | 'hgroup'
+  | 'hr'
+  | 'html'
+  | 'i'
+  | 'iframe'
+  | 'img'
+  | 'input'
+  | 'ins'
+  | 'kbd'
+  | 'keygen'
+  | 'label'
+  | 'legend'
+  | 'li'
+  | 'link'
+  | 'main'
+  | 'map'
+  | 'mark'
+  | 'marquee'
+  | 'menu'
+  | 'menuitem'
+  | 'meta'
+  | 'meter'
+  | 'nav'
+  | 'noembed'
+  | 'noscript'
+  | 'object'
+  | 'ol'
+  | 'optgroup'
+  | 'option'
+  | 'output'
+  | 'p'
+  | 'param'
+  | 'picture'
+  | 'pre'
+  | 'progress'
+  | 'q'
+  | 'rp'
+  | 'rt'
+  | 'rtc'
+  | 'ruby'
+  | 's'
+  | 'samp'
+  | 'script'
+  | 'section'
+  | 'select'
+  | 'small'
+  | 'source'
+  | 'spacer'
+  | 'span'
+  | 'strike'
+  | 'strong'
+  | 'style'
+  | 'sub'
+  | 'summary'
+  | 'sup'
+  | 'table'
+  | 'tbody'
+  | 'td'
+  | 'textarea'
+  | 'tfoot'
+  | 'th'
+  | 'thead'
+  | 'time'
+  | 'title'
+  | 'tr'
+  | 'track'
+  | 'tt'
+  | 'u'
+  | 'ul'
+  | 'var'
+  | 'video'
+  | 'wbr'
+  | 'xmp';
+export type ARIAPropertyDefinitionTuple = [ARIAProperty, ARIAPropertyDefinition];
+export type ARIAPropertyDefinitions = Array<ARIAPropertyDefinitionTuple>;
+
+export type DOMDefinition = {
+  reserved: boolean,
+};
+export type DOMDefinitionTuple = [TAriaQueryHTMLElement, DOMDefinition];
+export type DOMDefinitions = Array<DOMDefinitionTuple>;
+
+/**
+ * A `Map`-like collection. Unlike a `Map`, `entries`, `keys` and `values`
+ * return arrays, and object keys are looked up by value.
+ */
+export interface QueryMap<K, V> {
+  entries(): Array<[K, V]>;
+  forEach(fn: (value: V, key: K, entries: Array<[K, V]>) => void, thisArg?: any): void;
+  get(key: K): V | undefined;
+  has(key: K): boolean;
+  keys(): Array<K>;
+  values(): Array<V>;
+  [Symbol.iterator](): Iterator<[K, V]>;
+}

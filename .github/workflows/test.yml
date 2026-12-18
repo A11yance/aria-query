@@ -46,6 +46,6 @@ jobs:
           runtime: node@24
           cache: true
       - run: pnpm lint
-      - run: pnpm exec flow check
+      - run: pnpm types
       - name: Check src/etc matches scripts/roles.json
         run: node scripts/breakUpAriaJSON.js && git diff --exit-code -- src
