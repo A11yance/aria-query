@@ -45,7 +45,6 @@
     "@stylistic/eslint-plugin": "^5.10.0",
     "@sveltejs/eslint-config": "^10.0.4",
     "@typescript/native": "npm:typescript@^7.1.2",
-    "commander": "^9.4.1",
     "deep-equal-json": "^1.0.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
