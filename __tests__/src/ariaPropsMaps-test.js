@@ -1,12 +1,7 @@
 // Modified from https://github.com/A11yance/aria-query
-import test from 'tape';
-import { isDeepStrictEqual as deepEqual } from 'node:util';
-
-import ariaPropsMap from '../../src/ariaPropsMap.js';
-import rolesMap from '../../src/rolesMap.js';
-
-import testIteration from '../helpers/testIteration.js';
-import testForEach from '../helpers/testForEach.js';
+import { expect, test } from 'vitest';
+import aria from '../../src/ariaPropsMap.js';
+import roles from '../../src/rolesMap.js';
 
 const entriesList = [
 	['aria-activedescendant', { type: 'id' }],
@@ -71,50 +66,18 @@ const entriesList = [
 	['aria-valuetext', { type: 'string' }]
 ];
 
-test('ariaPropsMap API', (t) => {
-	const predicate = (obj, [o]) => deepEqual(o, obj);
+test('entries', () => {
+	expect(aria.entries()).toEqual(entriesList);
+});
 
-	testIteration(t, ariaPropsMap, entriesList, 51, predicate);
+test('unknown props', () => {
+	// @ts-expect-error not an ARIA prop
+	expect(aria.get('fake prop')).toBeUndefined();
+	// @ts-expect-error not an ARIA prop
+	expect(aria.has('fake prop')).toBe(false);
+});
 
-	testForEach(t, ariaPropsMap, entriesList, predicate);
-
-	t.test('get()', (st) => {
-		st.notEqual(ariaPropsMap.get('aria-label'), undefined, 'has a defined prop');
-		st.equal(ariaPropsMap.get('fake prop'), undefined, 'returns undefined for a fake prop');
-
-		st.end();
-	});
-
-	t.test('has()', (st) => {
-		st.equal(ariaPropsMap.has('aria-label'), true, 'has a defined prop');
-		st.equal(ariaPropsMap.has('fake prop'), false, 'returns false for a fake prop');
-
-		st.end();
-	});
-
-	t.test('props and role defintions', (st) => {
-		const usedProps = [];
-		for (const roleDefinition of rolesMap.values()) {
-			for (const prop of Object.keys(roleDefinition.props)) {
-				let isUnique = true;
-				for (let i = 0; i < usedProps.length; i++) {
-					if (usedProps[i] === prop) {
-						isUnique = false;
-						break;
-					}
-				}
-				if (isUnique) {
-					usedProps.push(prop);
-				}
-			}
-		}
-
-		ariaPropsMap.forEach((value, key) => {
-			st.ok(usedProps.filter((p) => p === key)[0], `has prop: ${key}`);
-		});
-
-		st.end();
-	});
-
-	t.end();
+test('every prop is used by a role', () => {
+	const used = new Set(roles.values().flatMap((role) => Object.keys(role.props)));
+	expect(aria.keys().filter((prop) => !used.has(prop))).toEqual([]);
 });

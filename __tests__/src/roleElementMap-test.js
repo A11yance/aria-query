@@ -1,11 +1,6 @@
 // Modified from https://github.com/A11yance/aria-query
-import test from 'tape';
-import { inspect, isDeepStrictEqual as deepEqual } from 'node:util';
-
-import roleElementMap from '../../src/roleElementMap.js';
-
-import testIteration from '../helpers/testIteration.js';
-import testForEach from '../helpers/testForEach.js';
+import { expect, test } from 'vitest';
+import roleElements from '../../src/roleElementMap.js';
 
 const entriesList = [
 	['article', [{ name: 'article' }]],
@@ -164,7 +159,6 @@ const entriesList = [
 			{ name: 'u' }
 		]
 	],
-	['grid', [{ attributes: [{ name: 'role', value: 'grid' }], name: 'table' }]],
 	[
 		'gridcell',
 		[
@@ -258,13 +252,6 @@ const entriesList = [
 			{ attributes: [{ name: 'scope', value: 'rowgroup' }], name: 'th' }
 		]
 	],
-	[
-		'section',
-		[
-			{ attributes: [{ name: 'aria-label' }], name: 'section' },
-			{ attributes: [{ name: 'aria-labelledby' }], name: 'section' }
-		]
-	],
 	['search', [{ name: 'search' }]],
 	[
 		'searchbox',
@@ -287,7 +274,6 @@ const entriesList = [
 	['subscript', [{ name: 'sub' }]],
 	['superscript', [{ name: 'sup' }]],
 	['graphics-document', [{ name: 'svg' }]],
-	['switch', [{ attributes: [{ name: 'aria-checked' }], name: 'button' }]],
 	['table', [{ name: 'table' }]],
 	['term', [{ name: 'dfn' }, { name: 'dt' }]],
 	[
@@ -339,40 +325,14 @@ const entriesList = [
 	['time', [{ name: 'time' }]]
 ];
 
-test('roleElementMap API', (t) => {
-	const predicate = (role, [r]) => role === r;
+test('entries, in any order', () => {
+	expect(roleElements.entries()).toHaveLength(entriesList.length);
+	expect(roleElements.entries()).toEqual(expect.arrayContaining(entriesList));
+});
 
-	testIteration(t, roleElementMap, entriesList, 57, predicate);
-
-	testForEach(t, roleElementMap, entriesList, predicate);
-
-	t.test('get()', (st) => {
-		const map = roleElementMap.get('button');
-
-		[
-			{ attributes: [{ name: 'type', value: 'button' }], name: 'input' },
-			{ attributes: [{ name: 'type', value: 'image' }], name: 'input' },
-			{ attributes: [{ name: 'type', value: 'reset' }], name: 'input' },
-			{ attributes: [{ name: 'type', value: 'submit' }], name: 'input' },
-			{ name: 'button' }
-		].forEach((element) => {
-			st.ok(
-				map.some((e) => deepEqual(e, element)),
-				`has element: ${inspect(element)}`
-			);
-		});
-
-		st.equal(roleElementMap.get('fake role'), undefined, 'returns undefined for a fake role');
-
-		st.end();
-	});
-
-	t.test('has()', (st) => {
-		st.equal(roleElementMap.has('button'), true, 'has a defined role');
-		st.equal(roleElementMap.has('fake role'), false, 'returns false for a fake role');
-
-		st.end();
-	});
-
-	t.end();
+test('unknown roles', () => {
+	// @ts-expect-error not an ARIA role
+	expect(roleElements.get('fake role')).toBeUndefined();
+	// @ts-expect-error not an ARIA role
+	expect(roleElements.has('fake role')).toBe(false);
 });

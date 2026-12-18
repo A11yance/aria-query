@@ -1,11 +1,7 @@
 // Modified from https://github.com/A11yance/aria-query
-import test from 'tape';
-
-import rolesMap from '../../src/rolesMap.js';
-import ariaPropsMap from '../../src/ariaPropsMap.js';
-
-import testIteration from '../helpers/testIteration.js';
-import testForEach from '../helpers/testForEach.js';
+import { expect, test } from 'vitest';
+import aria from '../../src/ariaPropsMap.js';
+import roles from '../../src/rolesMap.js';
 
 const entriesList = [
 	['alert', null],
@@ -149,47 +145,28 @@ const entriesList = [
 	['graphics-symbol', null]
 ];
 
-test('rolesMap API', (t) => {
-	const predicate = (role, [r]) => role === r;
+test('keys', () => {
+	expect(roles.keys().sort()).toEqual(entriesList.map(([role]) => role).sort());
+});
 
-	testIteration(t, rolesMap, entriesList, 139, predicate);
+test('unknown roles', () => {
+	// @ts-expect-error not an ARIA role
+	expect(roles.get('fake role')).toBeUndefined();
+	// @ts-expect-error not an ARIA role
+	expect(roles.has('fake role')).toBe(false);
+});
 
-	testForEach(t, rolesMap, entriesList, predicate);
+test('every prop is an ARIA prop', () => {
+	for (const [role, definition] of roles) {
+		expect(
+			Object.keys(definition.props).filter((prop) => !aria.has(/** @type {any} */ (prop))),
+			role
+		).toEqual([]);
+	}
+});
 
-	t.test('get()', (st) => {
-		st.notEqual(rolesMap.get('roletype'), undefined, 'has a defined role');
-		st.equal(rolesMap.get('fake role'), undefined, 'returns undefined for a fake role');
-
-		st.end();
-	});
-
-	t.test('has()', (st) => {
-		st.equal(rolesMap.has('roletype'), true, 'has a defined role');
-		st.equal(rolesMap.has('fake role'), false, 'returns false for a fake role');
-
-		st.end();
-	});
-
-	t.test('props and ariaPropsMap', (st) => {
-		const roles = rolesMap.entries();
-
-		for (const [role, definition] of roles) {
-			const unknownProps = Object.keys(definition.props).filter((prop) => !ariaPropsMap.has(prop));
-			st.deepEqual(unknownProps, [], `${role}: no unknown props`);
-		}
-
-		st.end();
-	});
-
-	// dpub-aria
-	t.test('doc-abstract role', (st) => {
-		const { props } = rolesMap.get('doc-abstract');
-
-		st.notOk('aria-describedat' in props, 'does not have aria-describedat property');
-		st.equal(props['aria-details'], null, 'has aria-details property');
-
-		st.end();
-	});
-
-	t.end();
+test('doc-abstract has aria-details and not the removed aria-describedat', () => {
+	const props = roles.get('doc-abstract')?.props;
+	expect(props).not.toHaveProperty('aria-describedat');
+	expect(props).toHaveProperty('aria-details', null);
 });

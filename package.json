@@ -18,7 +18,7 @@
     "format": "oxfmt .",
     "types": "node node_modules/@typescript/native/bin/tsc && node node_modules/@typescript/native/bin/tsc -p scripts",
     "pretest": "pnpm lint && pnpm types",
-    "tests-only": "tape --strict '__tests__/**/*.js'",
+    "tests-only": "vitest run",
     "test": "pnpm tests-only",
     "posttest": "pnpm audit --prod",
     "changeset:version": "changeset version",
@@ -51,9 +51,9 @@
     "eslint-plugin-n": "^17.24.0",
     "eslint-plugin-svelte": "^3.24.1",
     "oxfmt": "^0.83.0",
-    "tape": "^5.9.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=18"

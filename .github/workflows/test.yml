@@ -21,7 +21,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: [18, 22, 24, 26]
+        # vitest needs Node 22.12 or later; Node 18 is covered by the import job below
+        node-version: [22, 24, 26]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,6 +32,20 @@ jobs:
           runtime: node@${{ matrix.node-version }}
           cache: true
       - run: pnpm tests-only
+
+  node-18:
+    name: Import (node 18)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          runtime: node@18
+          install: false
+      - run: node -e "import('./src/index.js').then((m) => { if (m.roles.get('button')?.props === undefined) process.exit(1); })"
 
   lint:
     name: Lint

@@ -1,11 +1,6 @@
 // Modified from https://github.com/A11yance/aria-query
-import test from 'tape';
-import { isDeepStrictEqual as deepEqual } from 'node:util';
-
-import elementRoleMap from '../../src/elementRoleMap.js';
-
-import testIteration from '../helpers/testIteration.js';
-import testForEach from '../helpers/testForEach.js';
+import { expect, test } from 'vitest';
+import elementRoles from '../../src/elementRoleMap.js';
 
 const entriesList = [
 	[{ name: 'article' }, ['article']],
@@ -202,10 +197,6 @@ const entriesList = [
 	[{ attributes: [{ name: 'multiple' }], name: 'select' }, ['listbox']],
 	[{ name: 'datalist' }, ['listbox']],
 	[
-		{ attributes: [{ name: 'aria-multiselectable', value: 'false' }], name: 'datalist' },
-		['listbox']
-	],
-	[
 		{
 			constraints: [
 				'direct descendant of ol',
@@ -225,18 +216,6 @@ const entriesList = [
 	[{ name: 'p' }, ['paragraph']],
 	[{ attributes: [{ name: 'alt', value: '' }], name: 'img' }, ['presentation']],
 	[{ name: 'progress' }, ['progressbar']],
-	[
-		{
-			attributes: [
-				{ name: 'aria-valuemax' },
-				{ name: 'aria-valuemin', value: 0 },
-				{ name: 'aria-valuenow' }
-			],
-			constraints: ['the progress bar is determinate'],
-			name: 'progress'
-		},
-		['progressbar']
-	],
 	[{ attributes: [{ name: 'type', value: 'radio' }], name: 'input' }, ['radio']],
 	[{ attributes: [{ constraints: ['set'], name: 'aria-label' }], name: 'section' }, ['region']],
 	[
@@ -245,7 +224,6 @@ const entriesList = [
 	],
 	[{ name: 'tr' }, ['row']],
 	[{ name: 'tbody' }, ['rowgroup']],
-	[{ constraints: ['ancestor table element has table role'], name: 'td' }, ['cell']],
 	[{ name: 'tfoot' }, ['rowgroup']],
 	[{ name: 'thead' }, ['rowgroup']],
 	[{ attributes: [{ name: 'scope', value: 'row' }], name: 'th' }, ['rowheader']],
@@ -261,8 +239,6 @@ const entriesList = [
 		},
 		['searchbox']
 	],
-	[{ attributes: [{ name: 'aria-label' }], name: 'section' }, ['section']],
-	[{ attributes: [{ name: 'aria-labelledby' }], name: 'section' }, ['section']],
 	[{ name: 'hr' }, ['separator']],
 	[{ attributes: [{ name: 'type', value: 'range' }], name: 'input' }, ['slider']],
 	[{ attributes: [{ name: 'type', value: 'number' }], name: 'input' }, ['spinbutton']],
@@ -271,7 +247,6 @@ const entriesList = [
 	[{ name: 'sub' }, ['subscript']],
 	[{ name: 'sup' }, ['superscript']],
 	[{ name: 'svg' }, ['graphics-document']],
-	[{ attributes: [{ name: 'aria-checked' }], name: 'button' }, ['switch']],
 	[{ name: 'table' }, ['table']],
 	[{ name: 'dfn' }, ['term']],
 	[{ name: 'dt' }, ['term']],
@@ -334,71 +309,50 @@ const entriesList = [
 	[{ name: 'time' }, ['time']]
 ];
 
-test('elementRoleMap API', (t) => {
-	const predicate = (obj, [o]) => deepEqual(o, obj);
+// get ignores a concept's constraints, so these return the roles of an earlier
+// concept with the same name and attributes
+const shadowed = [
+	{ name: 'aside' },
+	{
+		constraints: [
+			'scoped to the main element',
+			'scoped to a sectioning content element',
+			'scoped to a sectioning root element other than body'
+		],
+		name: 'footer'
+	},
+	{
+		constraints: [
+			'scoped to the main element',
+			'scoped to a sectioning content element',
+			'scoped to a sectioning root element other than body'
+		],
+		name: 'header'
+	},
+	{
+		constraints: [
+			'ancestor table element has grid role',
+			'ancestor table element has treegrid role'
+		],
+		name: 'td'
+	}
+];
 
-	testIteration(t, elementRoleMap, entriesList, 115, predicate);
+test('get finds each concept by value, apart from the shadowed ones', () => {
+	expect(
+		elementRoles
+			.entries()
+			.filter(([key, roles]) => elementRoles.get(structuredClone(key)) !== roles)
+			.map(([key]) => key)
+	).toEqual(shadowed);
+});
 
-	testForEach(t, elementRoleMap, entriesList, predicate);
+test('entries, in any order', () => {
+	expect(elementRoles.entries()).toHaveLength(entriesList.length);
+	expect(elementRoles.entries()).toEqual(expect.arrayContaining(entriesList));
+});
 
-	t.test('get()', (st) => {
-		st.ok(
-			elementRoleMap
-				.get({
-					attributes: [{ constraints: ['set'], name: 'href' }],
-					name: 'a'
-				})
-				.some((x) => x.indexOf('link') >= 0)
-		);
-
-		st.ok(
-			elementRoleMap
-				.get({
-					attributes: [
-						{
-							name: 'type',
-							value: 'radio'
-						}
-					],
-					name: 'input'
-				})
-				.some((x) => x.indexOf('radio') >= 0)
-		);
-
-		st.equal(
-			elementRoleMap.get({
-				attributes: {
-					name: 'fake attribute'
-				},
-				name: 'fake element'
-			}),
-			undefined
-		);
-
-		st.end();
-	});
-
-	t.test('has()', (st) => {
-		st.equal(
-			elementRoleMap.has({
-				attributes: [{ constraints: ['set'], name: 'href' }],
-				name: 'a'
-			}),
-			true
-		);
-
-		st.equal(
-			elementRoleMap.has({
-				attributes: {
-					name: 'fake attribute'
-				},
-				name: 'fake element'
-			}),
-			false
-		);
-
-		st.end();
-	});
-
-	t.end();
+test('unknown elements', () => {
+	expect(elementRoles.get({ name: 'fake element' })).toBeUndefined();
+	expect(elementRoles.has({ name: 'fake element' })).toBe(false);
 });

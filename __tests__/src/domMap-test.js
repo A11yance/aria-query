@@ -1,11 +1,6 @@
 // Modified from https://github.com/A11yance/aria-query
-import test from 'tape';
-import { isDeepStrictEqual as deepEqual } from 'node:util';
-
-import domMap from '../../src/domMap.js';
-
-import testIteration from '../helpers/testIteration.js';
-import testForEach from '../helpers/testForEach.js';
+import { expect, test } from 'vitest';
+import dom from '../../src/domMap.js';
 
 const entriesList = [
 	['a', { reserved: false }],
@@ -139,26 +134,13 @@ const entriesList = [
 	['xmp', { reserved: false }]
 ];
 
-test('domMap API', (t) => {
-	const predicate = (obj, [o]) => deepEqual(o, obj);
+test('entries', () => {
+	expect(dom.entries()).toEqual(entriesList);
+});
 
-	testIteration(t, domMap, entriesList, 129, predicate);
-
-	testForEach(t, domMap, entriesList, predicate);
-
-	t.test('get()', (st) => {
-		st.notEqual(domMap.get('a'), undefined, 'has a defined element');
-		st.equal(domMap.get('fake element'), undefined, 'returns undefined for a fake element');
-
-		st.end();
-	});
-
-	t.test('has()', (st) => {
-		st.equal(domMap.has('a'), true, 'has a defined element');
-		st.equal(domMap.has('fake element'), false, 'returns false for a fake element');
-
-		st.end();
-	});
-
-	t.end();
+test('unknown elements', () => {
+	// @ts-expect-error not an HTML element
+	expect(dom.get('fake element')).toBeUndefined();
+	// @ts-expect-error not an HTML element
+	expect(dom.has('fake element')).toBe(false);
 });
