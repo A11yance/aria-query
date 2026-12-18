@@ -16,174 +16,90 @@ git add scripts/roles.json src/etc
 
 It needs Node 18 or later.
 
-## Utilities
+## Usage
 
-### Interface
+The package exports five maps:
 
-These methods are available on each export from the module. The typing here in the documentation is pseudo-typed. Each export will have its own specific types for each method signature.
-
-```javascript
-{|
-  entries: () => Array<$Item>,
-  get: (key: $Key) => ?$Value,
-  has: (key: $Key) => boolean,
-  keys: () => Array<$Key>,
-  values: () => Array<$Value>,
-|};
+```js
+import { aria, dom, roles, elementRoles, roleElements } from '@sveltejs/aria-query';
 ```
 
-### Roles
+Each map has the same read-only interface, typed in `src/types.d.ts`:
 
-```javascript
-import { roles } from '@sveltejs/aria-query';
+```ts
+interface QueryMap<K, V> {
+  entries(): Array<[K, V]>;
+  forEach(fn: (value: V, key: K, entries: Array<[K, V]>) => void, thisArg?: any): void;
+  get(key: K): V | undefined;
+  has(key: K): boolean;
+  keys(): K[];
+  values(): V[];
+  [Symbol.iterator](): Iterator<[K, V]>;
+}
 ```
 
-A map of role names to the role definition. For example:
+### `roles`
 
-```javascript
-let alertRole = roles.get('alert');
-/**
- * Value of alertRole
- * {
- *   "requiredProps": {},
- *   "props": {
- *     "aria-atomic": "true",
- *     "aria-busy": null,
- *     "aria-controls": null,
- *     "aria-current": null,
- *     "aria-describedby": null,
- *     "aria-details": null,
- *     "aria-disabled": null,
- *     "aria-dropeffect": null,
- *     "aria-errormessage": null,
- *     "aria-expanded": null,
- *     "aria-flowto": null,
- *     "aria-grabbed": null,
- *     "aria-haspopup": null,
- *     "aria-hidden": null,
- *     "aria-invalid": null,
- *     "aria-keyshortcuts": null,
- *     "aria-label": null,
- *     "aria-labelledby": null,
- *     "aria-live": "assertive",
- *     "aria-owns": null,
- *     "aria-relevant": null,
- *     "aria-roledescription": null
- *   },
- *   "abstract": false,
- *   "childrenPresentational": false,
- *   "baseConcepts": [],
- *   "relatedConcepts": [ {
- *     "module": "XForms",
- *     "concept": {
- *       "name": "alert"
- *     }
- *   }],
- *   "superClass": [["roletype", "structure", "section"]]
- * }
+Role names mapped to their definitions. Props inherited from superclasses are included.
+
+```js
+roles.get('alert');
+// {
+//   abstract: false,
+//   accessibleNameRequired: false,
+//   childrenPresentational: false,
+//   nameFrom: ['author'],
+//   prohibitedProps: [],
+//   props: { 'aria-atomic': 'true', 'aria-live': 'assertive', 'aria-busy': null, ... },
+//   relatedConcepts: [{ concept: { name: 'alert' }, module: 'XForms' }],
+//   requiredContextRole: [],
+//   requiredOwnedElements: [],
+//   requiredProps: {},
+//   superClass: [['roletype', 'structure', 'section']],
+//   ...
+// }
 ```
 
-### Elements to Roles
+### `elementRoles`
 
-```javascript
-import { elementRoles } from '@sveltejs/aria-query';
+HTML concepts mapped to the roles they have. A concept is an object with the element's `name` and, where the role depends on them, its `attributes` and `constraints`. `get` compares concepts by value, so you can pass a new object:
+
+```js
+elementRoles.get({ name: 'td' }); // ['cell']
+elementRoles.get({ name: 'input', attributes: [{ name: 'type', value: 'checkbox' }] }); // ['checkbox']
 ```
 
-HTML Elements with inherent roles are mapped to those roles. In the case of an element like `<input>`, the element often requires a `type` attribute to map to an ARIA role.
+### `roleElements`
 
-```javascript
-[
-  ['{"name": "article"}', ['article']],
-  ['{"name": "button"}', ['button']],
-  ['{"name": "td"}', ['cell', 'gridcell']],
-  ['{"name": "input", "attributes": [ {"name": "type", "value": "checkbox"}] }', ['checkbox']],
-  ['{"name": "th"}', ['columnheader']],
-  ['{"name": "select"}', ['combobox', 'listbox']],
-  ['{"name": "menuitem"}', ['command', 'menuitem']],
-  ['{"name": "dd"}', ['definition']],
-  ['{"name": "figure"}', ['figure']],
-  ['{"name": "form"}', ['form']],
-  ['{"name": "table"}', ['grid', 'table']],
-  ['{"name": "fieldset"}', ['group']],
-  ['{"name": "h1"}', ['heading']],
-  ['{"name": "h2"}', ['heading']],
-  ['{"name": "h3"}', ['heading']],
-  ['{"name": "h4"}', ['heading']],
-  ['{"name": "h5"}', ['heading']],
-  ['{"name": "h6"}', ['heading']],
-  ['{"name": "img"}', ['img']],
-  ['{"name": "a"}', ['link']],
-  ['{"name": "link"}', ['link']],
-  ['{"name": "ol"}', ['list']],
-  ['{"name": "ul"}', ['list']],
-  ['{"name": "li"}', ['listitem']],
-  ['{"name": "nav"}', ['navigation']],
-  ['{"name": "option"}', ['option']],
-  ['{"name": "input", "attributes": [ {"name": "type", "value": "radio"}] }', ['radio']],
-  ['{"name": "frame"}', ['region']],
-  ['{"name": "rel"}', ['roletype']],
-  ['{"name": "tr"}', ['row']],
-  ['{"name": "tbody"}', ['rowgroup']],
-  ['{"name": "tfoot"}', ['rowgroup']],
-  ['{"name": "thead"}', ['rowgroup']],
-  ['{"name": "th", "attributes": [ {"name": "scope", "value": "row"}] }', ['rowheader']],
-  ['{"name": "input", "attributes": [ {"name": "type", "value": "search"}] }', ['searchbox']],
-  ['{"name": "hr"}', ['separator']],
-  ['{"name": "dt"}', ['term']],
-  ['{"name": "dfn"}', ['term']],
-  ['{"name": "textarea"}', ['textbox']],
-  ['{"name": "input", "attributes": [ {"name": "type", "value": "text"}] }', ['textbox']]
-];
+Roles mapped to the HTML concepts that have them:
+
+```js
+roleElements.get('button');
+// [
+//   { name: 'input', attributes: [{ name: 'type', value: 'button' }] },
+//   { name: 'input', attributes: [{ name: 'type', value: 'image' }] },
+//   { name: 'input', attributes: [{ name: 'type', value: 'reset' }] },
+//   { name: 'input', attributes: [{ name: 'type', value: 'submit' }] },
+//   { name: 'button' }
+// ]
 ```
 
-The map of elements to roles is keyed by an HTML concept. An HTML concept corresponds to the `baseConcepts` and `relatedConcepts` of an ARIA role. Concepts exist in the context of a `module`: HTML, XForms, Dublin Core, for example. The concept representation is an object literal with a name property (the element name) and an optional attributes array.
+### `aria`
 
-The roles are provided in a [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set).
+ARIA states and properties mapped to their value types:
 
-### Role to element
-
-```javascript
-import { roleElements } from '@sveltejs/aria-query';
+```js
+aria.get('aria-label'); // { type: 'string' }
+aria.get('aria-live'); // { type: 'token', values: ['assertive', 'off', 'polite'] }
 ```
 
-ARIA roles are mapped to the HTML Elements with the same inherent role. Some roles, such as `columnheader` are only mapped to an HTML element that expresses specific attributes. In the case of `<input>`, the element often requires a `type` attribute to map to an ARIA role.
+### `dom`
 
-```javascript
-[
-  [ 'article', [ {"name": "article"} ] ],
-  [ 'button', [ {"name": "button"} ] ],
-  [ 'cell', [ {"name": "td"} ] ],
-  [ 'checkbox', [ {"name": "input", "attributes": [ {"name": "type", "value": "checkbox"}] } ] ],
-  [ 'columnheader', [ {"name": "th"} ] ],
-  [ 'combobox', [ {"name": "select"} ] ],
-  [ 'command', [ {"name": "menuitem"} ] ],
-  [ 'definition', [ {"name": "dd"}', '{"name": "dfn"} ] ],
-  [ 'figure', [ {"name": "figure"} ] ],
-  [ 'form', [ {"name": "form"} ] ],
-  [ 'grid', [ {"name": "table"} ] ],
-  [ 'gridcell', [ {"name": "td"} ] ],
-  [ 'group', [ {"name": "fieldset"} ] ],
-  [ 'heading', [ {"name": "h1"}', '{"name": "h2"}', '{"name": "h3"}', '{"name": "h4"}',  '{"name": "h5"}', '{"name": "h6"} ] ],
-  [ 'img', [ {"name": "img"} ] ],
-  [ 'link', [ {"name": "a"}', '{"name": "link"} ] ],
-  [ 'list', [ {"name": "ol"}', '{"name": "ul"} ] ],
-  [ 'listbox', [ {"name": "select"} ] ],
-  [ 'listitem', [ {"name": "li"} ] ],
-  [ 'menuitem', [ {"name": "menuitem"} ] ],
-  [ 'navigation', [ {"name": "nav"} ] ],
-  [ 'option', [ {"name": "option"} ] ],
-  [ 'radio', [ {"name": "input", "attributes": [ {"name": "type", "value": "radio"}] } ] ],
-  [ 'region', [ {"name": "frame"} ] ],
-  [ 'roletype', [ {"name": "rel"} ] ],
-  [ 'row', [ {"name": "tr"} ] ],
-  [ 'rowgroup', [ {"name": "tbody"}', '{"name": "tfoot"}', '{"name": "thead"} ] ],
-  [ 'rowheader', [ {"name": "th", "attributes": [ {"name": "scope", "value": "row"}] }, {"name": "th", "attributes": [ {"name": "scope", "value": "rowgroup"}] } ] ],
-  [ 'searchbox', [ {"name": "input", "attributes": [ {"name": "type", "value": "search"}] } ] ],
-  [ 'separator', [ {"name": "hr"} ] ],
-  [ 'table', [ {"name": "table"} ] ],
-  [ 'term', [ {"name": "dt"} ] ],
-  [ 'textbox', [ {"name": "textarea"}', '{"name": "input", "attributes": [ {"name": "type", "value": "text"}] } ] ],
-]
+HTML element names mapped to whether they are reserved, meaning ARIA roles and attributes on them have no effect:
+
+```js
+dom.get('a'); // { reserved: false }
+dom.get('meta'); // { reserved: true }
 ```
 
 ## Acknowledgments
